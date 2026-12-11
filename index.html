@@ -403,6 +403,8 @@
       <div style="font-weight:700; margin-bottom:10px;">완성된 표 미리보기</div>
       <img id="preview-img" class="preview-img" alt="완성된 CP취향표" />
       <a id="btn-download" class="primary-btn" style="display:block; text-decoration:none; text-align:center;" download="beauty-gunbari-cp.png">이미지 저장하기 (PNG)</a>
+      <button type="button" id="btn-share-img" class="secondary-btn hidden" style="width:100%; margin-top:8px;">모바일 사진첩/공유로 저장</button>
+      <div style="margin-top:8px; font-size:12px; color:#666870;">저장이 안 될 땐 위 이미지를 꾹 눌러 저장하거나 크롬/사파리로 열어 주세요.</div>
     </div>
   </div>
   <footer class="site-footer">
@@ -1508,9 +1510,42 @@ document.getElementById("btn-render").addEventListener("click", async () => {
   ctx.font = "18px Pretendard, sans-serif";
   ctx.fillText("뷰티풀 군바리 CP취향표 생성기", pad, H - 24);
 
-  const dataUrl = canvas.toDataURL("image/png");
-  document.getElementById("preview-img").src = dataUrl;
-  document.getElementById("btn-download").href = dataUrl;
+  let lastBlob = null;
+  if (window._lastPreviewBlobUrl) {
+    try { URL.revokeObjectURL(window._lastPreviewBlobUrl); } catch (_) {}
+  }
+  const previewUrl = await new Promise(res => {
+    if (canvas.toBlob) {
+      canvas.toBlob(blob => {
+        if (blob) {
+          lastBlob = blob;
+          const u = URL.createObjectURL(blob);
+          window._lastPreviewBlobUrl = u;
+          res(u);
+        } else {
+          res(canvas.toDataURL("image/png"));
+        }
+      }, "image/png");
+    } else {
+      res(canvas.toDataURL("image/png"));
+    }
+  });
+  document.getElementById("preview-img").src = previewUrl;
+  document.getElementById("btn-download").href = previewUrl;
+  const shareBtn = document.getElementById("btn-share-img");
+  if (lastBlob && navigator.canShare && typeof File !== "undefined") {
+    const file = new File([lastBlob], "beauty-gunbari-cp.png", { type: "image/png" });
+    if (navigator.canShare({ files: [file] })) {
+      shareBtn.classList.remove("hidden");
+      shareBtn.onclick = async () => {
+        try { await navigator.share({ files: [file], title: "뷰티풀 군바리 CP취향표" }); } catch (_) {}
+      };
+    } else {
+      shareBtn.classList.add("hidden");
+    }
+  } else {
+    shareBtn.classList.add("hidden");
+  }
   document.getElementById("preview-wrap").classList.remove("hidden");
   document.getElementById("preview-wrap").scrollIntoView({ behavior: "smooth" });
 });
