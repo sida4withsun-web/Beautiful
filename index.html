@@ -1156,7 +1156,8 @@ function renderWcMatch() {
     document.getElementById("wc-bar-fill").style.width = `${Math.max(5, Math.round((curMatch / Math.max(1, totalInRound)) * 100))}%`;
   } else {
     const { availCount, rem, total } = countRemainingPairs();
-    document.getElementById("wc-step-label").textContent = `예선 ${wcRound + 1} · 모인 CP ${wcQualifierWinners.length}개`;
+    const validWinners = wcQualifierWinners.filter(p => !wcExcluded.has(p.a) && !wcExcluded.has(p.b)).length;
+    document.getElementById("wc-step-label").textContent = `예선 ${wcRound + 1} · 모인 CP ${validWinners}개`;
     document.getElementById("wc-hint").textContent = `남은 인원 ${availCount}명 · 조합 ${rem.toLocaleString()}개`;
     const pct = total > 0 ? Math.min(100, Math.round(((total - rem) / total) * 100)) : 100;
     document.getElementById("wc-bar-fill").style.width = `${Math.max(4, pct)}%`;
