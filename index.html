@@ -187,23 +187,37 @@
   .chip img { width: 18px; height: 18px; border-radius: 50%; object-fit: cover; margin-right: 4px; vertical-align: -4px; }
   .chip-pic { display: inline-block; width: 16px; height: 22px; border-radius: 4px; margin-right: 5px; vertical-align: -5px; background-repeat: no-repeat; }
   .cell-photo {
-    width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 8px;
+    width: 100%; height: 100%; object-fit: cover; display: block;
+    grid-column: 1 / -1; grid-row: 1 / -1;
+  }
+  .cell-text-box {
+    position: absolute; left: 3px; right: 3px; bottom: 3px; z-index: 3;
+    pointer-events: none;
+    display: flex; flex-direction: column; align-items: center;
   }
   .cell-name {
-    font-size: 11px; font-weight: 700; line-height: 1.2; margin-top: 3px;
+    font-size: 11px; font-weight: 800; line-height: 1.2;
+    color: #111111;
+    paint-order: stroke fill;
+    -webkit-text-stroke: 2.5px #ffffff;
+    text-shadow: 0 0 3px #ffffff, 0 0 2px #ffffff;
     word-break: keep-all; max-width: 100%;
     overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
   }
   .cell-memo {
-    font-size: 9.5px; color: var(--text-sub);
+    font-size: 9.5px; font-weight: 700; line-height: 1.15;
+    color: #111111;
+    paint-order: stroke fill;
+    -webkit-text-stroke: 2px #ffffff;
+    text-shadow: 0 0 2px #ffffff;
     max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
   }
   .board.grid-5 .cell-name { font-size: 9px; }
   .board.grid-5 .pair-half { font-size: 11px; }
   .board.grid-5 .cell { padding: 3px; }
   .board.grid-6 { gap: 5px; padding: 8px; }
-  .board.grid-6 .cell-name { font-size: 8px; }
-  .board.grid-6 .cell-memo { font-size: 7.5px; }
+  .board.grid-6 .cell-name { font-size: 8px; -webkit-text-stroke: 2px #ffffff; }
+  .board.grid-6 .cell-memo { font-size: 7.5px; -webkit-text-stroke: 1.5px #ffffff; }
   .board.grid-6 .pair-half { font-size: 9.5px; }
   .board.grid-6 .cell { padding: 2px; border-radius: 8px; }
 
@@ -674,10 +688,13 @@ function renderBoard() {
     div.appendChild(idx);
 
     if (c.photo) {
+      const box = document.createElement("div");
+      box.className = "pair-box";
       const img = document.createElement("img");
       img.className = "cell-photo";
       img.src = c.photo;
-      div.appendChild(img);
+      box.appendChild(img);
+      div.appendChild(box);
     } else if (c.a || c.b) {
       const box = document.createElement("div");
       box.className = "pair-box";
@@ -700,6 +717,8 @@ function renderBoard() {
       div.appendChild(emptyBox);
     }
 
+    const textBox = document.createElement("div");
+    textBox.className = "cell-text-box";
     const name = document.createElement("div");
     name.className = "cell-name";
     if (c.a && c.b) name.textContent = `${c.a} × ${c.b}`;
@@ -708,15 +727,18 @@ function renderBoard() {
       name.textContent = "+ 고르기";
       name.style.color = "var(--text-sub)";
       name.style.fontWeight = "500";
+      name.style.webkitTextStroke = "0";
+      name.style.textShadow = "none";
     }
-    div.appendChild(name);
+    textBox.appendChild(name);
 
     if (c.memo) {
       const memo = document.createElement("div");
       memo.className = "cell-memo";
       memo.textContent = c.memo;
-      div.appendChild(memo);
+      textBox.appendChild(memo);
     }
+    div.appendChild(textBox);
 
     div.addEventListener("click", () => openModal(i));
     board.appendChild(div);
@@ -1489,18 +1511,27 @@ document.getElementById("btn-render").addEventListener("click", async () => {
     const label = (c.a && c.b) ? `${c.a} × ${c.b}` : (c.a || c.b || "");
     const textBaseY = y + pPad + pH + (gridSize >= 6 ? 18 : 24);
     if (label) {
-      ctx.fillStyle = "#1B1C20";
       const fs = gridSize >= 6 ? 14 : (gridSize === 5 ? 17 : (gridSize === 4 ? 21 : 25));
       ctx.font = `bold ${fs}px Pretendard, sans-serif`;
       ctx.textAlign = "center";
+      ctx.lineJoin = "round";
+      ctx.strokeStyle = "#FFFFFF";
+      ctx.lineWidth = gridSize >= 6 ? 3 : 4;
+      ctx.strokeText(label, x + cellW / 2, textBaseY, cellW - 14);
+      ctx.fillStyle = "#111111";
       ctx.fillText(label, x + cellW / 2, textBaseY, cellW - 14);
     }
     if (c.memo) {
-      ctx.fillStyle = "#666870";
       const mfs = gridSize >= 6 ? 11 : (gridSize === 5 ? 13 : 16);
-      ctx.font = `${mfs}px Pretendard, sans-serif`;
+      ctx.font = `bold ${mfs}px Pretendard, sans-serif`;
       ctx.textAlign = "center";
-      ctx.fillText(c.memo, x + cellW / 2, textBaseY + (gridSize >= 6 ? 13 : 20), cellW - 14);
+      ctx.lineJoin = "round";
+      ctx.strokeStyle = "#FFFFFF";
+      ctx.lineWidth = gridSize >= 6 ? 2.5 : 3;
+      const my = textBaseY + (gridSize >= 6 ? 13 : 20);
+      ctx.strokeText(c.memo, x + cellW / 2, my, cellW - 14);
+      ctx.fillStyle = "#111111";
+      ctx.fillText(c.memo, x + cellW / 2, my, cellW - 14);
     }
     ctx.textAlign = "left";
   });
