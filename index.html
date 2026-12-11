@@ -1,0 +1,1750 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<title>뷰티풀 군바리 CP취향표</title>
+<style>
+  :root {
+    --bg: #ffffff;
+    --surface: #ffffff;
+    --surface-soft: #f4f5f7;
+    --border: #e5e7eb;
+    --text: #1b1c20;
+    --text-sub: #666870;
+    --accent: #3d6346;
+    --accent-soft: #eaf1ec;
+    --accent-text: #ffffff;
+    --rose: #d94f6d;
+    --rose-soft: #fdeef2;
+    --shadow: 0 6px 20px rgba(27, 28, 32, 0.05);
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body {
+    margin: 0; padding: 0;
+    background: var(--bg); color: var(--text);
+    font-family: Pretendard, -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", sans-serif;
+    line-height: 1.45;
+  }
+  body {
+    min-height: 100vh;
+    padding: 16px 16px calc(32px + env(safe-area-inset-bottom));
+  }
+  .wrap {
+    max-width: 720px;
+    margin: 0 auto;
+  }
+  .header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 16px;
+  }
+  .brand {
+    display: flex; align-items: center; gap: 10px;
+  }
+  .badge-proto {
+    font-size: 11px; font-weight: 700;
+    padding: 3px 8px; border-radius: 99px;
+    background: var(--accent-soft); color: var(--accent);
+  }
+  h1 {
+    font-family: "Do Hyeon", Pretendard, sans-serif;
+    font-size: 26px; font-weight: 400; margin: 0; letter-spacing: -0.3px;
+  }
+  .sub { font-size: 13px; color: var(--text-sub); margin-top: 2px; }
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 20px;
+    box-shadow: var(--shadow);
+  }
+  .step-title {
+    font-size: 15px; font-weight: 700; margin: 0 0 10px;
+    display: flex; align-items: center; gap: 8px;
+  }
+  .step-num {
+    width: 22px; height: 22px; border-radius: 99px;
+    background: var(--accent); color: var(--accent-text);
+    font-size: 12px; font-weight: 800;
+    display: inline-flex; align-items: center; justify-content: center;
+  }
+  .size-grid {
+    display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px;
+    margin-bottom: 22px;
+  }
+  .pick-btn {
+    border: 1.5px solid var(--border);
+    background: var(--surface-soft);
+    color: var(--text);
+    border-radius: 14px;
+    padding: 14px 10px;
+    text-align: center;
+    cursor: pointer;
+    transition: transform 0.12s, border-color 0.12s, background 0.12s;
+  }
+  .pick-btn:active { transform: scale(0.98); }
+  .pick-btn.active {
+    border-color: var(--accent);
+    background: var(--accent-soft);
+  }
+  .pick-btn .big { font-size: 18px; font-weight: 800; display: block; }
+  .pick-btn .small { font-size: 12px; color: var(--text-sub); margin-top: 2px; display: block; }
+
+  .mode-list { display: grid; gap: 10px; }
+  .mode-btn {
+    display: flex; align-items: flex-start; gap: 12px;
+    border: 1.5px solid var(--border);
+    background: var(--surface-soft);
+    color: var(--text);
+    border-radius: 16px;
+    padding: 15px 16px;
+    text-align: left;
+    cursor: pointer;
+    transition: border-color 0.12s, background 0.12s;
+  }
+  .mode-btn.active {
+    border-color: var(--accent);
+    background: var(--accent-soft);
+  }
+  .mode-emoji { font-size: 24px; line-height: 1.1; }
+  .mode-title { font-size: 15px; font-weight: 700; display: block; }
+  .mode-desc { font-size: 13px; color: var(--text-sub); margin-top: 3px; display: block; }
+
+  .primary-btn {
+    width: 100%; margin-top: 18px;
+    border: none; border-radius: 14px;
+    padding: 15px 18px;
+    background: var(--accent); color: var(--accent-text);
+    font-size: 16px; font-weight: 700; cursor: pointer;
+  }
+  .secondary-btn {
+    border: 1px solid var(--border); border-radius: 12px;
+    padding: 10px 14px;
+    background: var(--surface-soft); color: var(--text);
+    font-size: 13px; font-weight: 600; cursor: pointer;
+  }
+  .hidden { display: none !important; }
+
+  /* Top toolbar in editor */
+  .toolbar {
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+    gap: 8px; margin-bottom: 12px;
+  }
+  .meta-row {
+    display: flex; gap: 8px; margin-bottom: 12px; flex-wrap: wrap;
+  }
+  .input {
+    flex: 1; min-width: 140px;
+    border: 1px solid var(--border); border-radius: 10px;
+    background: var(--surface); color: var(--text);
+    padding: 9px 12px; font-size: 13px;
+  }
+
+  /* Grid Board (4:3 cell with 2:3 + 2:3 pair frame) */
+  .board {
+    display: grid; gap: 8px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    padding: 12px;
+    box-shadow: var(--shadow);
+  }
+  .cell {
+    aspect-ratio: 4 / 3.45;
+    border: 1.5px dashed var(--border);
+    border-radius: 12px;
+    background: var(--surface-soft);
+    padding: 5px;
+    display: flex; flex-direction: column; align-items: center; justify-content: space-between;
+    text-align: center; cursor: pointer; position: relative; overflow: hidden;
+  }
+  .cell.filled {
+    border-style: solid;
+    border-color: var(--border);
+    background: var(--surface);
+  }
+  .cell-idx {
+    position: absolute; top: 4px; left: 5px; z-index: 2;
+    font-size: 10px; font-weight: 800; color: var(--text-sub);
+    background: rgba(255,255,255,0.82); padding: 1px 4px; border-radius: 6px;
+  }
+  .pair-box {
+    width: 100%; aspect-ratio: 4 / 3;
+    border-radius: 8px; overflow: hidden;
+    display: grid; grid-template-columns: 1fr 1fr;
+    background: var(--surface-soft);
+  }
+  .pair-half {
+    width: 100%; height: 100%;
+    display: flex; align-items: center; justify-content: center;
+    font-weight: 800; color: #fff; font-size: 15px;
+    overflow: hidden;
+  }
+  .pair-half img { width: 100%; height: 100%; object-fit: cover; }
+  .chip img { width: 18px; height: 18px; border-radius: 50%; object-fit: cover; margin-right: 4px; vertical-align: -4px; }
+  .chip-pic { display: inline-block; width: 16px; height: 22px; border-radius: 4px; margin-right: 5px; vertical-align: -5px; background-repeat: no-repeat; }
+  .cell-photo {
+    width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 8px;
+  }
+  .cell-name {
+    font-size: 11px; font-weight: 700; line-height: 1.2; margin-top: 3px;
+    word-break: keep-all; max-width: 100%;
+    overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+  }
+  .cell-memo {
+    font-size: 9.5px; color: var(--text-sub);
+    max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+  }
+  .board.grid-5 .cell-name { font-size: 9px; }
+  .board.grid-5 .pair-half { font-size: 11px; }
+  .board.grid-5 .cell { padding: 3px; }
+  .board.grid-6 { gap: 5px; padding: 8px; }
+  .board.grid-6 .cell-name { font-size: 8px; }
+  .board.grid-6 .cell-memo { font-size: 7.5px; }
+  .board.grid-6 .pair-half { font-size: 9.5px; }
+  .board.grid-6 .cell { padding: 2px; border-radius: 8px; }
+
+  /* Worldcup screen */
+  .wc-progress {
+    font-size: 13px; color: var(--text-sub); margin-bottom: 10px;
+    display: flex; justify-content: space-between; align-items: center;
+  }
+  .wc-bar {
+    height: 6px; border-radius: 99px; background: var(--surface-soft); overflow: hidden;
+    margin-bottom: 16px;
+  }
+  .wc-bar-fill { height: 100%; background: var(--accent); width: 0%; transition: width 0.2s; }
+  .wc-versus {
+    display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 8px;
+  }
+  .wc-card {
+    border: 1.5px solid var(--border);
+    background: var(--surface-soft);
+    border-radius: 16px;
+    padding: 8px;
+    text-align: center;
+    cursor: pointer;
+    transition: transform 0.12s, border-color 0.12s;
+  }
+  .wc-card:active { transform: scale(0.97); border-color: var(--accent); }
+  .wc-card .pair-half { font-size: 22px; }
+  .wc-card .wc-name { font-size: 14px; font-weight: 800; margin-top: 8px; }
+  .wc-card .wc-sub { font-size: 11px; color: var(--text-sub); margin-top: 2px; }
+  .wc-vs { font-weight: 900; font-size: 15px; color: var(--rose); }
+
+  /* Modal */
+  .modal-backdrop {
+    position: fixed; inset: 0; background: rgba(0,0,0,0.5);
+    display: flex; align-items: flex-end; justify-content: center;
+    padding: 16px; z-index: 50;
+  }
+  @media (min-width: 600px) { .modal-backdrop { align-items: center; } }
+  .modal {
+    width: 100%; max-width: 480px; max-height: 86vh; overflow-y: auto;
+    background: var(--surface); border-radius: 22px; padding: 18px;
+    border: 1px solid var(--border);
+  }
+  .char-chips {
+    display: flex; flex-wrap: wrap; gap: 6px; max-height: 150px; overflow-y: auto;
+    margin: 8px 0 12px;
+  }
+  .chip {
+    border: 1px solid var(--border); background: var(--surface-soft); color: var(--text);
+    border-radius: 99px; padding: 6px 10px; font-size: 12px; font-weight: 600; cursor: pointer;
+  }
+  .chip.sel-a { background: var(--accent); color: var(--accent-text); border-color: var(--accent); }
+  .chip.sel-b { background: var(--rose); color: #fff; border-color: var(--rose); }
+
+  .preview-wrap { margin-top: 14px; text-align: center; }
+  .preview-img { max-width: 100%; border-radius: 14px; border: 1px solid var(--border); }
+  .site-footer {
+    text-align: center;
+    font-size: 12px;
+    color: var(--text-sub);
+    line-height: 1.6;
+    padding: 14px 8px 4px;
+  }
+  .site-footer a {
+    color: var(--accent);
+    text-decoration: underline;
+    word-break: break-all;
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="header">
+    <div class="brand">
+      <div>
+        <h1>뷰티풀 군바리 CP취향표</h1>
+        <div class="sub">원하는 칸 수랑 방식으로 내 최애 CP취향표를 만들어 저장해요</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- STEP 1 & 2 together -->
+  <div id="screen-setup" class="card">
+    <div class="step-title"><span class="step-num">1</span> 어떻게 만들까요?</div>
+    <div class="size-grid" id="size-grid">
+      <button type="button" class="pick-btn active" data-format="9">
+        <span class="big">9절판</span>
+        <span class="small">3 × 3 (9칸)</span>
+      </button>
+      <button type="button" class="pick-btn" data-format="16">
+        <span class="big">16절판</span>
+        <span class="small">4 × 4 (16칸)</span>
+      </button>
+      <button type="button" class="pick-btn" data-format="25">
+        <span class="big">25절판</span>
+        <span class="small">5 × 5 (25칸)</span>
+      </button>
+      <button type="button" class="pick-btn" data-format="36">
+        <span class="big">36절판</span>
+        <span class="small">6 × 6 (36칸)</span>
+      </button>
+    </div>
+
+    <div class="step-title"><span class="step-num">2</span> 어떤 방식으로 채울까요?</div>
+    <div class="mode-list" id="mode-list">
+      <button type="button" class="mode-btn active" data-mode="manual">
+        <span>
+          <span class="mode-title">직접 고를게요</span>
+          <span class="mode-desc">직접 캐릭터를 고르거나 사진을 올려서 표를 채워요</span>
+        </span>
+      </button>
+      <button type="button" class="mode-btn" data-mode="worldcup_quick">
+        <span>
+          <span class="mode-title">월드컵으로 만들래요</span>
+          <span class="mode-desc">인기 CP 조합들 중에서 이상형 월드컵을 돌려요</span>
+        </span>
+      </button>
+      <button type="button" class="mode-btn" data-mode="worldcup_full">
+        <span>
+          <span class="mode-title">모든 조합 월드컵으로 만들래요</span>
+          <span class="mode-desc">관심 없는 인원을 빼 가며 전체 조합을 끝까지 비교해요</span>
+        </span>
+      </button>
+    </div>
+
+    <button type="button" class="primary-btn" id="btn-start">시작하기</button>
+  </div>
+
+  <!-- STEP 2M: Matrix Table -->
+  <div id="screen-matrix" class="hidden">
+    <div class="toolbar">
+      <button type="button" class="secondary-btn" id="btn-matrix-back">← 다시 고르기</button>
+      <button type="button" class="secondary-btn" style="background:var(--accent); color:var(--accent-text); border-color:var(--accent);" id="btn-matrix-render">이미지로 만들기</button>
+    </div>
+    <div class="card" style="margin-bottom:12px; padding:14px;">
+      <div style="font-size:13px; font-weight:700; margin-bottom:6px;">표에 넣을 캐릭터 고르기 (누르면 추가/제외)</div>
+      <div class="char-chips" id="matrix-char-pool" style="max-height:110px; margin:0;"></div>
+    </div>
+    <div class="card" style="padding:12px; overflow-x:auto;">
+      <div style="font-size:12px; color:var(--text-sub); margin-bottom:8px;">칸을 누를 때마다 색이 바뀌어요 (관심없음 → OTP → 좋아함 → 호감 → 가능 → 별로 → 지뢰)</div>
+      <div id="matrix-table-wrap"></div>
+    </div>
+    <div id="matrix-preview-wrap" class="card preview-wrap hidden">
+      <div style="font-weight:700; margin-bottom:10px;">완성된 표 미리보기</div>
+      <img id="matrix-preview-img" class="preview-img" alt="완성된 CP 매트릭스 표" />
+      <a id="btn-matrix-download" class="primary-btn" style="display:block; text-decoration:none; text-align:center;" download="beauty-gunbari-matrix.png">이미지 저장하기 (PNG)</a>
+    </div>
+  </div>
+
+  <!-- STEP 2B: Worldcup -->
+  <div id="screen-worldcup" class="card hidden">
+    <div class="toolbar">
+      <strong id="wc-title">CP 이상형 월드컵</strong>
+      <button type="button" class="secondary-btn" id="btn-wc-back">홈으로</button>
+    </div>
+    <div class="wc-progress">
+      <span id="wc-step-label">1라운드 · 남은 인원 148명</span>
+      <span id="wc-hint">남은 조합 약 21,756개</span>
+    </div>
+    <div class="wc-bar"><div class="wc-bar-fill" id="wc-bar-fill"></div></div>
+    <div class="wc-versus">
+      <div class="wc-card" id="wc-left"></div>
+      <div class="wc-vs">VS</div>
+      <div class="wc-card" id="wc-right"></div>
+    </div>
+    <div style="margin-top:12px; padding-top:12px; border-top:1px solid var(--border);">
+      <div style="font-size:12px; color:var(--text-sub); margin-bottom:6px;">이 캐릭터가 들어간 CP는 관심 없어요 (누르면 다음부터 제외)</div>
+      <div style="display:flex; flex-wrap:wrap; gap:6px;" id="wc-exclude-btns"></div>
+    </div>
+    <div style="margin-top:10px; display:flex; gap:8px; flex-wrap:wrap;">
+      <button type="button" class="secondary-btn hidden" id="btn-wc-prev">↩️ 이전 라운드</button>
+      <button type="button" class="secondary-btn" style="flex:1;" id="btn-wc-skip">둘 다 관심 없어요 (패스)</button>
+    </div>
+    <div style="margin-top:8px; display:flex;">
+      <button type="button" class="secondary-btn" style="width:100%;" id="btn-wc-reshuffle">저 죽어요 제발 다시 섞어주세요</button>
+    </div>
+  </div>
+
+  <!-- STEP 2A & 3: Board + Export -->
+  <div id="screen-board" class="hidden">
+    <div class="toolbar">
+      <button type="button" class="secondary-btn" id="btn-back-setup">← 크기/방식 다시 고르기</button>
+      <div style="display:flex; gap:6px;">
+        <button type="button" class="secondary-btn" id="btn-clear-board">비우기</button>
+        <button type="button" class="secondary-btn" style="background:var(--accent); color:var(--accent-text); border-color:var(--accent);" id="btn-render">이미지로 만들기</button>
+      </div>
+    </div>
+
+    <div class="meta-row">
+      <input type="text" class="input" id="meta-title" value="뷰티풀 군바리 CP취향표" placeholder="표 제목" />
+      <input type="text" class="input" id="meta-author" placeholder="작성자 닉네임 / @아이디" />
+    </div>
+
+    <div id="board" class="board"></div>
+
+    <div id="preview-wrap" class="card preview-wrap hidden">
+      <div style="font-weight:700; margin-bottom:10px;">완성된 표 미리보기</div>
+      <img id="preview-img" class="preview-img" alt="완성된 CP취향표" />
+      <a id="btn-download" class="primary-btn" style="display:block; text-decoration:none; text-align:center;" download="beauty-gunbari-cp.png">이미지 저장하기 (PNG)</a>
+    </div>
+  </div>
+  <footer class="site-footer">
+    캐릭터·CP 추가 문의 · <a href="https://spin-spin.com/luv9ochal?v=1797008054247" target="_blank" rel="noopener noreferrer">스핀스핀</a>
+  </footer>
+</div>
+
+<!-- Cell Edit Modal -->
+<div id="modal-edit" class="modal-backdrop hidden">
+  <div class="modal">
+    <div class="toolbar" style="margin-bottom:8px;">
+      <strong id="modal-title">1번 칸 채우기</strong>
+      <button type="button" class="secondary-btn" id="modal-close">닫기</button>
+    </div>
+    <div style="font-size:12px; color:var(--text-sub); margin-bottom:6px;">
+      캐릭터 두 명을 고르거나(1번째: 초록, 2번째: 분홍), 아래에 직접 입력해도 돼요.
+    </div>
+    <input type="text" class="input" style="width:100%; margin-bottom:6px;" id="char-search" placeholder="캐릭터 이름/기수 검색 (예: 정수아, 844K...)" />
+    <div style="display:flex; flex-wrap:wrap; gap:4px; margin-bottom:6px;" id="squad-tabs">
+      <button type="button" class="chip sel-a" data-squad="all">전체</button>
+      <button type="button" class="chip" data-squad="1소대">1소대</button>
+      <button type="button" class="chip" data-squad="2소대">2소대</button>
+      <button type="button" class="chip" data-squad="3소대">3소대</button>
+      <button type="button" class="chip" data-squad="그 외">그 외</button>
+    </div>
+    <div class="char-chips" id="char-chips"></div>
+
+    <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-bottom:8px;">
+      <input type="text" class="input" id="edit-a" placeholder="왼쪽 캐릭터" />
+      <input type="text" class="input" id="edit-b" placeholder="오른쪽 캐릭터" />
+    </div>
+    <input type="text" class="input" style="width:100%; margin-bottom:8px;" id="edit-memo" placeholder="짧은 메모 (선택 · 예: 찐임, 혐관 맛집)" />
+
+    <div style="display:flex; gap:8px; align-items:center; margin-bottom:12px;">
+      <label class="secondary-btn" style="flex:1; text-align:center; cursor:pointer;">
+        투샷/대표 사진 올리기
+        <input type="file" id="edit-photo" accept="image/*" style="display:none;" />
+      </label>
+      <button type="button" class="secondary-btn" id="edit-photo-clear">사진 지우기</button>
+    </div>
+
+    <div style="display:flex; gap:8px;">
+      <button type="button" class="secondary-btn" id="edit-delete">이 칸 비우기</button>
+      <button type="button" class="primary-btn" style="margin-top:0; flex:1;" id="edit-save">적용하기</button>
+    </div>
+  </div>
+</div>
+
+<canvas id="export-canvas" style="display:none;"></canvas>
+
+<script>
+const CHAR_LIST = [
+  // 본부소대 출신 → 각자 소대 복귀 (서서희는 그 외)
+  { name: "김미윤", squad: "2소대", gen: "837K" }, { name: "성상정", squad: "3소대", gen: "837K" },
+  { name: "유예리", squad: "2소대", gen: "846K" }, { name: "왕비령", squad: "3소대", gen: "846K" },
+  { name: "구수란", squad: "1소대", gen: "849K" }, { name: "서서희", squad: "그 외", gen: "849K" },
+  { name: "송수라", squad: "2소대", gen: "851K" }, { name: "정영", squad: "3소대", gen: "865K" },
+  { name: "하애진", squad: "3소대", gen: "867K" }, { name: "봉자연", squad: "2소대", gen: "868K" },
+  { name: "주희린", squad: "1소대", gen: "870K" }, { name: "고효원", squad: "1소대", gen: "871K" },
+  { name: "권리지", squad: "3소대", gen: "883K" }, { name: "박정하", squad: "2소대", gen: "883K" },
+  { name: "유솔아", squad: "2소대", gen: "883K" }, { name: "신소미", squad: "1소대", gen: "889K" },
+  // 1소대 (56명)
+  { name: "박민주", squad: "1소대", gen: "830K" }, { name: "강승희", squad: "1소대", gen: "836K" },
+  { name: "김현리", squad: "1소대", gen: "837K" }, { name: "민지선", squad: "1소대", gen: "838K" },
+  { name: "육근옥", squad: "1소대", gen: "838K" }, { name: "설유라", squad: "1소대", gen: "839K" },
+  { name: "라시현", squad: "1소대", gen: "844K" }, { name: "오정화", squad: "2소대", gen: "844K" },
+  { name: "오덕희", squad: "1소대", gen: "845K" }, { name: "이웅란", squad: "1소대", gen: "845K" },
+  { name: "류다희", squad: "1소대", gen: "846K" }, { name: "마리아", squad: "1소대", gen: "846K" },
+  { name: "임향희", squad: "1소대", gen: "846K" }, { name: "박율", squad: "1소대", gen: "847K" },
+  { name: "송미남", squad: "1소대", gen: "847K" },
+  { name: "박현정", squad: "1소대", gen: "851K" },
+  { name: "권정민", squad: "1소대", gen: "852K" }, { name: "허정인", squad: "1소대", gen: "852K" },
+  { name: "한소이", squad: "1소대", gen: "855K" }, { name: "나주리", squad: "1소대", gen: "856K" },
+  { name: "성아라", squad: "1소대", gen: "857K" }, { name: "조미주", squad: "1소대", gen: "862K" },
+  { name: "우지영", squad: "1소대", gen: "862K" }, { name: "조예령", squad: "1소대", gen: "863K" },
+  { name: "이보현", squad: "1소대", gen: "865K" }, { name: "주방희", squad: "1소대", gen: "866K" },
+  { name: "홍이란", squad: "1소대", gen: "866K" }, { name: "이송이", squad: "1소대", gen: "866K" },
+  { name: "정수아", squad: "1소대", gen: "867K" }, { name: "현봄이", squad: "1소대", gen: "867K" },
+  { name: "최아랑", squad: "1소대", gen: "868K" }, { name: "문소중", squad: "1소대", gen: "869K" },
+  { name: "김세이", squad: "1소대", gen: "871K" }, { name: "한겨울", squad: "1소대", gen: "881K" },
+  { name: "홍세나", squad: "1소대", gen: "883K" }, { name: "남혜서", squad: "1소대", gen: "883K" },
+  { name: "서다미", squad: "1소대", gen: "883K" }, { name: "이동희", squad: "1소대", gen: "885K" },
+  { name: "안설주", squad: "1소대", gen: "886K" }, { name: "강다정", squad: "1소대", gen: "886K" },
+  { name: "한유진", squad: "1소대", gen: "887K" },
+  { name: "오해연", squad: "1소대", gen: "889K" }, { name: "나국희", squad: "1소대", gen: "890K" },
+  { name: "염혜주", squad: "1소대", gen: "890K" }, { name: "임효주", squad: "1소대", gen: "893K" },
+  { name: "성다슬", squad: "1소대", gen: "893K" }, { name: "이정희", squad: "1소대", gen: "894K" },
+  { name: "임다나", squad: "1소대", gen: "895K" }, { name: "박채윤", squad: "1소대", gen: "900K" },
+  { name: "윤여름", squad: "1소대", gen: "900K" },
+  { name: "손유림", squad: "1소대", gen: "901K" },
+  // 2소대 (24명)
+  { name: "박상미", squad: "2소대", gen: "838K" },
+  { name: "이운정", squad: "2소대", gen: "839K" }, { name: "공승화", squad: "2소대", gen: "845K" },
+  { name: "이종혜", squad: "2소대", gen: "846K" },
+  { name: "김가을", squad: "2소대", gen: "846K" }, { name: "김소리", squad: "2소대", gen: "847K" },
+  { name: "강경옥", squad: "2소대", gen: "847K" }, { name: "신연두", squad: "2소대", gen: "849K" },
+  { name: "신솔", squad: "2소대", gen: "851K" }, { name: "박효지", squad: "2소대", gen: "856K" },
+  { name: "오진솔", squad: "2소대", gen: "857K" }, { name: "정호영", squad: "2소대", gen: "862K" },
+  { name: "박조연", squad: "2소대", gen: "866K" },
+  { name: "홍주예", squad: "2소대", gen: "869K" }, { name: "최상아", squad: "2소대", gen: "870K" },
+  { name: "이명지", squad: "2소대", gen: "871K" }, { name: "이하은", squad: "2소대", gen: "881K" },
+  { name: "윤단아", squad: "2소대", gen: "883K" }, { name: "김만주", squad: "2소대", gen: "887K" },
+  // 3소대 (34명)
+  { name: "엄미선", squad: "3소대", gen: "838K" },
+  { name: "길채현", squad: "3소대", gen: "844K" }, { name: "오로라", squad: "3소대", gen: "845K" },
+  { name: "홍덕", squad: "3소대", gen: "846K" },
+  { name: "차하얀", squad: "3소대", gen: "846K" }, { name: "박가연", squad: "3소대", gen: "849K" },
+  { name: "간미효", squad: "3소대", gen: "851K" }, { name: "김다온", squad: "3소대", gen: "855K" },
+  { name: "검머수경", squad: "3소대", gen: "856K" }, { name: "이미희", squad: "3소대", gen: "856K" },
+  { name: "이병희", squad: "3소대", gen: "857K" }, { name: "장채원", squad: "3소대", gen: "862K" },
+  { name: "조선아", squad: "3소대", gen: "862K" }, { name: "김상아", squad: "3소대", gen: "863K" },
+  { name: "박휘경", squad: "3소대", gen: "863K" },
+  { name: "황수련", squad: "3소대", gen: "865K" }, { name: "강두연", squad: "3소대", gen: "866K" },
+  { name: "남궁보라", squad: "3소대", gen: "866K" }, { name: "노우림", squad: "3소대", gen: "866K" },
+  { name: "박소림", squad: "3소대", gen: "867K" },
+  { name: "송우리", squad: "3소대", gen: "868K" }, { name: "공수진", squad: "3소대", gen: "869K" },
+  { name: "황다정", squad: "3소대", gen: "870K" }, { name: "장서나", squad: "3소대", gen: "871K" },
+  { name: "채희나", squad: "3소대", gen: "881K" },
+  { name: "지예원", squad: "3소대", gen: "883K" }, { name: "장홍", squad: "3소대", gen: "883K" },
+  { name: "장지희", squad: "3소대", gen: "847K" },
+  // 그 외 (19명: 간부 + 기타)
+  { name: "서희주", squad: "그 외", gen: "중대장" }, { name: "수아맘", squad: "그 외", gen: "수아 가족" }, { name: "정세아", squad: "그 외", gen: "수아 여동생" },
+  { name: "라장녀", squad: "그 외", gen: "라시현 언니" },
+  { name: "김효현", squad: "그 외", gen: "수아 친구" }, { name: "이아영", squad: "그 외", gen: "수아 친구" },
+  { name: "정혜", squad: "그 외", gen: "대학 선배" }, { name: "하영", squad: "그 외", gen: "수아 친구" },
+  { name: "임진희", squad: "그 외", gen: "훈련소 조교" }, { name: "송세희", squad: "그 외", gen: "867K" },
+  { name: "황조은", squad: "그 외", gen: "867K" },
+  { name: "김세정", squad: "그 외", gen: "단셋 2001" }, { name: "장주라", squad: "그 외", gen: "단셋 2001" },
+  { name: "김서란", squad: "그 외", gen: "단셋 2001" },
+  { name: "기율대교관", squad: "그 외", gen: "기율대 교관" }
+];
+const SPRITES = {"sheets": ["sprites/s0.webp", "sprites/s1.webp", "sprites/s2.webp", "sprites/s3.webp", "sprites/s4.webp", "sprites/s5.webp", "sprites/s6.webp"], "cols": 5, "rows": 4, "cw": 240, "ch": 360, "map": {"강다정": [0, 0, 0], "강승희": [0, 1, 0], "고효원": [0, 2, 0], "구수란": [0, 3, 0], "권정민": [0, 4, 0], "김세이": [0, 0, 1], "김현리": [0, 1, 1], "나국희": [0, 2, 1], "나주리": [0, 3, 1], "남혜서": [0, 4, 1], "라시현": [0, 0, 2], "류다희": [0, 1, 2], "마리아": [0, 2, 2], "문소중": [0, 3, 2], "민지선": [0, 4, 2], "박민주": [0, 0, 3], "박율": [0, 1, 3], "박채윤": [0, 2, 3], "박현정": [0, 3, 3], "서다미": [0, 4, 3], "설유라": [1, 0, 0], "성다슬": [1, 1, 0], "성아라": [1, 2, 0], "손유림": [1, 3, 0], "송미남": [1, 4, 0], "신소미": [1, 0, 1], "안설주": [1, 1, 1], "엄혜주": [1, 2, 1], "오덕희": [1, 3, 1], "오정화": [1, 4, 1], "오해연": [1, 0, 2], "우지영": [1, 1, 2], "육근옥": [1, 2, 2], "윤여름": [1, 3, 2], "이동희": [1, 4, 2], "이보현": [1, 0, 3], "이송이": [1, 1, 3], "이웅란": [1, 2, 3], "이정희": [1, 3, 3], "임다나": [1, 4, 3], "임향희": [2, 0, 0], "임효주": [2, 1, 0], "정수아": [2, 2, 0], "조미주": [2, 3, 0], "조예령": [2, 4, 0], "주방희": [2, 0, 1], "주희린": [2, 1, 1], "최아랑": [2, 2, 1], "한겨울": [2, 3, 1], "한소이": [2, 4, 1], "한유진": [2, 0, 2], "허정인": [2, 1, 2], "현봄이": [2, 2, 2], "홍세나": [2, 3, 2], "홍이란": [2, 4, 2], "강경옥": [2, 0, 3], "공승화": [2, 1, 3], "김가을": [2, 2, 3], "김만주": [2, 3, 3], "김미윤": [2, 4, 3], "김소리": [3, 0, 0], "박상미": [3, 1, 0], "박정하": [3, 2, 0], "박조연": [3, 3, 0], "박효지": [3, 4, 0], "봉자연": [3, 0, 1], "송수라": [3, 1, 1], "신솔": [3, 2, 1], "신연두": [3, 3, 1], "오진솔": [3, 4, 1], "유솔아": [3, 0, 2], "유예리": [3, 1, 2], "윤단아": [3, 2, 2], "이명지": [3, 3, 2], "이운정": [3, 4, 2], "이종혜": [3, 0, 3], "이하은": [3, 1, 3], "정호영": [3, 2, 3], "최상아": [3, 3, 3], "홍주예": [3, 4, 3], "간미효": [4, 0, 0], "강두연": [4, 1, 0], "검머수경": [4, 2, 0], "공수진": [4, 3, 0], "권리지": [4, 4, 0], "길채현": [4, 0, 1], "김다은": [4, 1, 1], "김상아": [4, 2, 1], "남궁보라": [4, 3, 1], "노우림": [4, 4, 1], "박가연": [4, 0, 2], "박소림": [4, 1, 2], "박휘경": [4, 2, 2], "성상정": [4, 3, 2], "송우리": [4, 4, 2], "엄미선": [4, 0, 3], "오로라": [4, 1, 3], "왕비령": [4, 2, 3], "이미희": [4, 3, 3], "이병희": [4, 4, 3], "장서나": [5, 0, 0], "장지희": [5, 1, 0], "장채원": [5, 2, 0], "장홍": [5, 3, 0], "정영": [5, 4, 0], "조선아": [5, 0, 1], "지예원": [5, 1, 1], "차하얀": [5, 2, 1], "채희나": [5, 3, 1], "하애진": [5, 4, 1], "홍덕": [5, 0, 2], "황다정": [5, 1, 2], "황수련": [5, 2, 2], "기율대교관": [5, 3, 2], "김서란": [5, 4, 2], "김세정": [5, 0, 3], "김효현": [5, 1, 3], "라장녀": [5, 2, 3], "서서희": [5, 3, 3], "서희주": [5, 4, 3], "송세희": [6, 0, 0], "수아맘": [6, 1, 0], "이아영": [6, 2, 0], "임진희": [6, 3, 0], "장주라": [6, 4, 0], "정세아": [6, 0, 1], "정혜": [6, 1, 1], "하영": [6, 2, 1], "황조은": [6, 3, 1], "염혜주": [1, 2, 1], "김다온": [4, 1, 1]}};
+function photoFor(name) { return SPRITES.map[name] || null; }
+function spriteStyleObj(pos) {
+  const [si, c, r] = pos;
+  const px = SPRITES.cols > 1 ? (c / (SPRITES.cols - 1)) * 100 : 0;
+  const py = SPRITES.rows > 1 ? (r / (SPRITES.rows - 1)) * 100 : 0;
+  return {
+    bg: `url(${SPRITES.sheets[si]})`,
+    size: `${SPRITES.cols * 100}% ${SPRITES.rows * 100}%`,
+    pos: `${px}% ${py}%`
+  };
+}
+function applySprite(el, pos) {
+  const st = spriteStyleObj(pos);
+  el.style.backgroundImage = st.bg;
+  el.style.backgroundSize = st.size;
+  el.style.backgroundPosition = st.pos;
+  el.style.backgroundRepeat = "no-repeat";
+}
+function spriteInlineCss(pos) {
+  const st = spriteStyleObj(pos);
+  return `background-image:${st.bg};background-size:${st.size};background-position:${st.pos};background-repeat:no-repeat;`;
+}
+
+const SAMPLE_CHARS = CHAR_LIST.map(c => c.name);
+let activeSquad = "all";
+
+const PALETTE = ["#5C8D76","#D96B84","#6C8CD5","#E09A48","#9C7AD6","#58A8B8","#C96E6E","#7BA35E"];
+function colorFor(name) {
+  let h = 0;
+  for (let i = 0; i < name.length; i++) h = (h * 31 + name.charCodeAt(i)) >>> 0;
+  return PALETTE[h % PALETTE.length];
+}
+
+let selectedFormat = "9";
+let gridSize = 3;
+let mode = "manual";
+let cells = [];
+let editingIdx = -1;
+let tempPhoto = null;
+
+// Setup listeners
+document.querySelectorAll("#size-grid .pick-btn").forEach(btn => {
+  btn.addEventListener("click", () => {
+    document.querySelectorAll("#size-grid .pick-btn").forEach(b => b.classList.remove("active"));
+    btn.classList.add("active");
+    selectedFormat = btn.dataset.format;
+    gridSize = Math.round(Math.sqrt(parseInt(selectedFormat, 10)));
+  });
+});
+
+document.querySelectorAll("#mode-list .mode-btn").forEach(btn => {
+  btn.addEventListener("click", () => {
+    document.querySelectorAll("#mode-list .mode-btn").forEach(b => b.classList.remove("active"));
+    btn.classList.add("active");
+    mode = btn.dataset.mode;
+  });
+});
+
+document.getElementById("btn-start").addEventListener("click", () => {
+  document.getElementById("screen-setup").classList.add("hidden");
+  document.getElementById("preview-wrap").classList.add("hidden");
+  initCells(gridSize);
+  if (mode === "manual") {
+    showBoard();
+  } else {
+    startWorldcup();
+  }
+});
+
+function initCells(n) {
+  cells = Array.from({ length: n * n }, () => ({ a: "", b: "", memo: "", photo: null }));
+}
+
+document.getElementById("btn-back-setup").addEventListener("click", () => {
+  document.getElementById("screen-board").classList.add("hidden");
+  document.getElementById("screen-setup").classList.remove("hidden");
+});
+
+document.getElementById("btn-wc-back").addEventListener("click", () => {
+  document.getElementById("screen-worldcup").classList.add("hidden");
+  document.getElementById("screen-setup").classList.remove("hidden");
+});
+
+document.getElementById("btn-clear-board").addEventListener("click", () => {
+  initCells(gridSize);
+  document.getElementById("preview-wrap").classList.add("hidden");
+  renderBoard();
+});
+
+function showBoard() {
+  document.getElementById("screen-worldcup").classList.add("hidden");
+  document.getElementById("screen-board").classList.remove("hidden");
+  renderBoard();
+}
+
+function getCenterOrder(n) {
+  const center = (n - 1) / 2;
+  const list = [];
+  for (let r = 0; r < n; r++) {
+    for (let c = 0; c < n; c++) {
+      const idx = r * n + c;
+      const dist = Math.hypot(r - center, c - center);
+      list.push({ idx, dist, r, c });
+    }
+  }
+  list.sort((a, b) => a.dist - b.dist || a.r - b.r || a.c - b.c);
+  // rankOfIdx[idx] = 1..n*n, idxByRank[rank-1] = idx
+  const rankOfIdx = Array(n * n);
+  const idxByRank = Array(n * n);
+  list.forEach((item, rank) => {
+    rankOfIdx[item.idx] = rank + 1;
+    idxByRank[rank] = item.idx;
+  });
+  return { rankOfIdx, idxByRank };
+}
+
+function renderBoard() {
+  const board = document.getElementById("board");
+  board.className = "board grid-" + gridSize;
+  board.style.gridTemplateColumns = `repeat(${gridSize}, 1fr)`;
+  board.innerHTML = "";
+  const { rankOfIdx } = getCenterOrder(gridSize);
+  cells.forEach((c, i) => {
+    const rank = rankOfIdx[i];
+    const div = document.createElement("div");
+    div.className = "cell" + (c.a || c.b || c.photo ? " filled" : "");
+    if (rank === 1) {
+      div.style.borderColor = "var(--rose)";
+      div.style.borderWidth = "2px";
+    }
+    const idx = document.createElement("span");
+    idx.className = "cell-idx";
+    idx.textContent = rank === 1 ? "👑1" : rank;
+    if (rank === 1) idx.style.color = "var(--rose)";
+    div.appendChild(idx);
+
+    if (c.photo) {
+      const img = document.createElement("img");
+      img.className = "cell-photo";
+      img.src = c.photo;
+      div.appendChild(img);
+    } else if (c.a || c.b) {
+      const box = document.createElement("div");
+      box.className = "pair-box";
+      [c.a, c.b].forEach(fighter => {
+        const half = document.createElement("div");
+        half.className = "pair-half";
+        const ph = fighter ? photoFor(fighter) : null;
+        if (ph) {
+          applySprite(half, ph);
+        } else {
+          half.style.background = fighter ? colorFor(fighter) : "var(--surface-soft)";
+          half.textContent = fighter ? fighter[0] : "";
+        }
+        box.appendChild(half);
+      });
+      div.appendChild(box);
+    } else {
+      const emptyBox = document.createElement("div");
+      emptyBox.className = "pair-box";
+      div.appendChild(emptyBox);
+    }
+
+    const name = document.createElement("div");
+    name.className = "cell-name";
+    if (c.a && c.b) name.textContent = `${c.a} × ${c.b}`;
+    else if (c.a || c.b) name.textContent = c.a || c.b;
+    else {
+      name.textContent = "+ 고르기";
+      name.style.color = "var(--text-sub)";
+      name.style.fontWeight = "500";
+    }
+    div.appendChild(name);
+
+    if (c.memo) {
+      const memo = document.createElement("div");
+      memo.className = "cell-memo";
+      memo.textContent = c.memo;
+      div.appendChild(memo);
+    }
+
+    div.addEventListener("click", () => openModal(i));
+    board.appendChild(div);
+  });
+}
+
+// Modal editing
+function openModal(idx) {
+  editingIdx = idx;
+  const c = cells[idx];
+  const { rankOfIdx } = getCenterOrder(gridSize);
+  tempPhoto = c.photo || null;
+  document.getElementById("modal-title").textContent = `${rankOfIdx[idx]}위 칸 채우기`;
+  document.getElementById("edit-a").value = c.a;
+  document.getElementById("edit-b").value = c.b;
+  document.getElementById("edit-memo").value = c.memo;
+  document.getElementById("char-search").value = "";
+  renderChips("");
+  document.getElementById("modal-edit").classList.remove("hidden");
+}
+
+function sortKeyForAll(c) {
+  if (c.squad === "그 외") {
+    return ["중대장", "간부·1소대", "1부관", "부관"].includes(c.gen) ? 9000 : 9500;
+  }
+  const m = c.gen.match(/^(\d+)K/);
+  return m ? parseInt(m[1], 10) : 8999;
+}
+
+function renderChips(q) {
+  const wrap = document.getElementById("char-chips");
+  wrap.innerHTML = "";
+  const aVal = document.getElementById("edit-a").value.trim();
+  const bVal = document.getElementById("edit-b").value.trim();
+  let list = CHAR_LIST.filter(c => {
+    const squadOk = activeSquad === "all" || c.squad === activeSquad;
+    const qOk = !q || c.name.includes(q) || c.gen.toLowerCase().includes(q.toLowerCase());
+    return squadOk && qOk;
+  });
+  if (activeSquad === "all" || activeSquad === "1소대" || activeSquad === "2소대" || activeSquad === "3소대") {
+    list = [...list].sort((a, b) => sortKeyForAll(a) - sortKeyForAll(b));
+  }
+  list.forEach(c => {
+    const name = c.name;
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "chip";
+    if (name === aVal) btn.classList.add("sel-a");
+    else if (name === bVal) btn.classList.add("sel-b");
+    btn.textContent = "";
+    const ph = photoFor(name);
+    if (ph) {
+      const pic = document.createElement("span");
+      pic.className = "chip-pic";
+      applySprite(pic, ph);
+      btn.appendChild(pic);
+    }
+    btn.appendChild(document.createTextNode(`${name} (${c.gen})`));
+    btn.addEventListener("click", () => {
+      const curA = document.getElementById("edit-a").value.trim();
+      const curB = document.getElementById("edit-b").value.trim();
+      if (curA === name) {
+        document.getElementById("edit-a").value = "";
+      } else if (curB === name) {
+        document.getElementById("edit-b").value = "";
+      } else if (!curA) {
+        document.getElementById("edit-a").value = name;
+      } else if (!curB) {
+        document.getElementById("edit-b").value = name;
+      } else {
+        document.getElementById("edit-b").value = name;
+      }
+      renderChips(document.getElementById("char-search").value.trim());
+    });
+    wrap.appendChild(btn);
+  });
+}
+
+document.querySelectorAll("#squad-tabs .chip").forEach(btn => {
+  btn.addEventListener("click", () => {
+    document.querySelectorAll("#squad-tabs .chip").forEach(b => b.classList.remove("sel-a"));
+    btn.classList.add("sel-a");
+    activeSquad = btn.dataset.squad;
+    renderChips(document.getElementById("char-search").value.trim());
+  });
+});
+
+document.getElementById("char-search").addEventListener("input", e => {
+  renderChips(e.target.value.trim());
+});
+
+document.getElementById("edit-photo").addEventListener("change", e => {
+  const file = e.target.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = ev => { tempPhoto = ev.target.result; };
+  reader.readAsDataURL(file);
+});
+
+document.getElementById("edit-photo-clear").addEventListener("click", () => {
+  tempPhoto = null;
+  document.getElementById("edit-photo").value = "";
+});
+
+document.getElementById("modal-close").addEventListener("click", () => {
+  document.getElementById("modal-edit").classList.add("hidden");
+});
+
+document.getElementById("edit-delete").addEventListener("click", () => {
+  cells[editingIdx] = { a: "", b: "", memo: "", photo: null };
+  document.getElementById("modal-edit").classList.add("hidden");
+  renderBoard();
+});
+
+document.getElementById("edit-save").addEventListener("click", () => {
+  cells[editingIdx] = {
+    a: document.getElementById("edit-a").value.trim(),
+    b: document.getElementById("edit-b").value.trim(),
+    memo: document.getElementById("edit-memo").value.trim(),
+    photo: tempPhoto
+  };
+  document.getElementById("modal-edit").classList.add("hidden");
+  renderBoard();
+});
+
+// Worldcup engine: prelim (cut down to gridSize^2) -> main (placement bracket for exact 1..N ranks) + full-pool qualifier
+let wcExcluded = new Set();
+let wcHistory = [];
+let wcSeen = new Set();
+let wcRound = 0;
+let wcLeftPair = null;
+let wcRightPair = null;
+
+// Tournament state
+let wcPhase = "qualifier"; // "qualifier" | "prelim" | "main"
+let wcQualifierWinners = [];
+let wcEliminated = [];
+
+// Prelim state (all play; if winners < need, lock winners and run repechage on losers)
+let wcPrelimPairs = [];
+let wcPrelimNext = [];
+let wcPrelimLosers = [];
+let wcPrelimLocked = [];   // already qualified for main
+let wcPrelimIdx = 0;
+let wcPrelimStartCount = 0;
+let wcPrelimTargetSlots = 0;
+
+// Main placement bracket state (rank 1..N exactly)
+let wcGroups = [];        // array of groups sorted highest rank to lowest rank
+let wcRoundMatches = [];  // [{ groupIdx, a, b, startRank, endRank }, ...]
+let wcMatchIdx = 0;
+let wcGroupSplits = [];   // per-group { winners: [], losers: [], bye: null }
+
+const POPULAR_CPS = [
+  { a: "민지선", b: "류다희" }, { a: "민지선", b: "라시현" }, { a: "오로라", b: "라시현" },
+  { a: "설유라", b: "라시현" }, { a: "라시현", b: "설유라" }, { a: "라시현", b: "류다희" },
+  { a: "류다희", b: "라시현" }, { a: "마리아", b: "류다희" }, { a: "길채현", b: "오로라" },
+  { a: "오로라", b: "길채현" }, { a: "류다희", b: "마리아" }, { a: "오로라", b: "류다희" },
+  { a: "오로라", b: "한소이" }, { a: "성아라", b: "나주리" }, { a: "나주리", b: "성아라" },
+  { a: "오로라", b: "박소림" }, { a: "권정민", b: "정수아" }, { a: "정수아", b: "권정민" },
+  { a: "유예리", b: "김가을" }, { a: "김가을", b: "유예리" }, { a: "차하얀", b: "김가을" },
+  { a: "채희나", b: "박소림" }, { a: "박소림", b: "하애진" }, { a: "하애진", b: "박소림" },
+  { a: "김가을", b: "류다희" }, { a: "류다희", b: "김가을" }, { a: "권정민", b: "한소이" },
+  { a: "길채현", b: "라시현" }, { a: "라시현", b: "길채현" }, { a: "송미남", b: "정수아" },
+  { a: "정수아", b: "송미남" }, { a: "현봄이", b: "허정인" }, { a: "허정인", b: "현봄이" },
+  { a: "신솔", b: "정호영" }, { a: "정호영", b: "신솔" }, { a: "홍세나", b: "남혜서" },
+  { a: "이미희", b: "정영" }, { a: "정영", b: "이미희" }, { a: "장지희", b: "권정민" },
+  { a: "오로라", b: "장지희" }, { a: "권정민", b: "장지희" }, { a: "박율", b: "송미남" },
+  { a: "고효원", b: "정수아" }, { a: "신솔", b: "김가을" }, { a: "정수아", b: "정영" },
+  { a: "권정민", b: "허정인" }, { a: "정영", b: "정수아" }, { a: "송미남", b: "박율" },
+  { a: "권리지", b: "박정하" }, { a: "박정하", b: "권리지" }, { a: "박민주", b: "민지선" },
+  { a: "민지선", b: "박민주" }, { a: "설유라", b: "류다희" }, { a: "류다희", b: "설유라" },
+  { a: "허정인", b: "한소이" }, { a: "한소이", b: "허정인" }, { a: "조선아", b: "김상아" },
+  { a: "장채원", b: "김상아" }, { a: "장채원", b: "조선아" }, { a: "조선아", b: "장채원" },
+  { a: "조예령", b: "임다나" }, { a: "임다나", b: "조예령" }, { a: "조예령", b: "이동희" },
+  { a: "이동희", b: "조예령" }, { a: "최아랑", b: "조예령" }, { a: "조예령", b: "최아랑" },
+  { a: "현봄이", b: "최아랑" }, { a: "최아랑", b: "현봄이" }, { a: "남혜서", b: "서다미" },
+  { a: "서다미", b: "남혜서" }, { a: "남혜서", b: "홍세나" }, { a: "서다미", b: "홍세나" },
+  { a: "홍세나", b: "서다미" }, { a: "고효원", b: "주희린" }, { a: "주희린", b: "고효원" },
+  { a: "성아라", b: "권정민" }, { a: "권정민", b: "성아라" }, { a: "성아라", b: "한소이" },
+  { a: "한소이", b: "성아라" }, { a: "장지희", b: "박소림" }, { a: "정수아", b: "우지영" },
+  { a: "우지영", b: "정수아" }, { a: "임다나", b: "임효주" }, { a: "임효주", b: "임다나" },
+  { a: "라시현", b: "정수아" }, { a: "정수아", b: "라시현" }, { a: "검머수경", b: "이미희" },
+  { a: "이미희", b: "검머수경" }, { a: "검머수경", b: "정영" }, { a: "오정화", b: "라시현" },
+  { a: "라장녀", b: "라시현" }, { a: "라시현", b: "라장녀" }
+];
+
+function shuffle(arr) {
+  const a = [...arr];
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+
+function pickUnseenPair(extraAvoidKey) {
+  const avail = SAMPLE_CHARS.filter(n => !wcExcluded.has(n));
+  if (avail.length < 2) return null;
+  const maxPossible = avail.length * (avail.length - 1);
+  for (let tries = 0; tries < 250; tries++) {
+    const i = Math.floor(Math.random() * avail.length);
+    const j = Math.floor(Math.random() * avail.length);
+    if (i === j) continue;
+    const key = `${avail[i]}×${avail[j]}`;
+    if (key === extraAvoidKey) continue;
+    if (!wcSeen.has(key)) return { a: avail[i], b: avail[j] };
+  }
+  if (maxPossible <= 2000) {
+    const candidates = [];
+    for (let i = 0; i < avail.length; i++) {
+      for (let j = 0; j < avail.length; j++) {
+        if (i === j) continue;
+        const key = `${avail[i]}×${avail[j]}`;
+        if (key !== extraAvoidKey && !wcSeen.has(key)) candidates.push({ a: avail[i], b: avail[j] });
+      }
+    }
+    if (candidates.length > 0) return candidates[Math.floor(Math.random() * candidates.length)];
+  }
+  return null;
+}
+
+function countRemainingPairs() {
+  const avail = SAMPLE_CHARS.filter(n => !wcExcluded.has(n));
+  if (avail.length < 2) return { availCount: avail.length, rem: 0, total: 0 };
+  const availSet = new Set(avail);
+  let seenValid = 0;
+  wcSeen.forEach(k => {
+    const [a, b] = k.split("×");
+    if (availSet.has(a) && availSet.has(b)) seenValid++;
+  });
+  const total = avail.length * (avail.length - 1);
+  return { availCount: avail.length, rem: Math.max(0, total - seenValid), total };
+}
+
+function startWorldcup() {
+  wcExcluded = new Set();
+  wcHistory = [];
+  wcSeen = new Set();
+  wcRound = 0;
+  wcEliminated = [];
+  wcQualifierWinners = [];
+  document.getElementById("screen-worldcup").classList.remove("hidden");
+
+  if (mode === "worldcup_quick") {
+    startTournamentWith(shuffle(POPULAR_CPS));
+  } else {
+    wcPhase = "qualifier";
+    document.getElementById("wc-title").textContent = "CP 예선 (관심 없는 캐 빼며 고르기)";
+    nextWcPair();
+  }
+}
+
+function startTournamentWith(list) {
+  const need = gridSize * gridSize;
+  const filtered = list.filter(p => !wcExcluded.has(p.a) && !wcExcluded.has(p.b));
+  if (filtered.length <= 1) {
+    finishWithRanking([...filtered, ...[...wcEliminated].reverse()]);
+    return;
+  }
+  wcHistory = [];
+  wcPrelimLocked = [];
+  if (filtered.length > need) {
+    setupPrelimRound(filtered, need);
+  } else {
+    startMainTournament(filtered);
+  }
+}
+
+function setupPrelimRound(candidates, slotsLeft) {
+  wcPhase = "prelim";
+  const need = gridSize * gridSize;
+  const M = candidates.length;
+  wcPrelimStartCount = M;
+  wcPrelimTargetSlots = slotsLeft;
+  const arr = shuffle(candidates);
+  wcPrelimNext = [];
+  wcPrelimLosers = [];
+  wcPrelimIdx = 0;
+
+  if (arr.length % 2 === 1) {
+    wcPrelimNext.push(arr.pop()); // odd bye counts as round winner
+  }
+  wcPrelimPairs = arr;
+  const isRep = wcPrelimLocked.length > 0;
+  document.getElementById("wc-title").textContent = isRep
+    ? `CP 예선 패자부활 (남은 ${slotsLeft}자리)`
+    : `CP 예선 (본선 ${need}강 선발)`;
+  advancePrelimMatch();
+}
+
+function advancePrelimMatch() {
+  if (wcPrelimIdx >= wcPrelimPairs.length) {
+    const W = wcPrelimNext.length;
+    const slotsLeft = wcPrelimTargetSlots;
+    if (W === slotsLeft) {
+      startMainTournament([...wcPrelimLocked, ...wcPrelimNext]);
+      return;
+    }
+    if (W > slotsLeft) {
+      // Enough or still more than needed: losers are eliminated, continue cutting winners
+      setupPrelimRound(wcPrelimNext, slotsLeft);
+      return;
+    }
+    // W < slotsLeft: lock all winners into main, and run repechage among losers for remaining slots!
+    wcPrelimLocked = [...wcPrelimLocked, ...wcPrelimNext];
+    const remSlots = slotsLeft - W;
+    if (wcPrelimLosers.length <= remSlots) {
+      startMainTournament([...wcPrelimLocked, ...wcPrelimLosers]);
+      return;
+    }
+    setupPrelimRound(wcPrelimLosers, remSlots);
+    return;
+  }
+  wcLeftPair = wcPrelimPairs[wcPrelimIdx];
+  wcRightPair = wcPrelimPairs[wcPrelimIdx + 1];
+  renderWcMatch();
+}
+
+function startMainTournament(finalists) {
+  wcPhase = "main";
+  wcGroups = [shuffle(finalists)];
+  const need = gridSize * gridSize;
+  document.getElementById("wc-title").textContent = `CP 본선 (1~${Math.min(need, finalists.length)}위 순위전)`;
+  setupMainRound();
+}
+
+function setupMainRound() {
+  // Check if all groups have size <= 1
+  if (wcGroups.every(g => g.length <= 1)) {
+    const ranked = wcGroups.flat();
+    finishWithRanking([...ranked, ...[...wcEliminated].reverse()]);
+    return;
+  }
+  wcRoundMatches = [];
+  wcGroupSplits = wcGroups.map(() => ({ winners: [], losers: [], bye: null }));
+  let rankOffset = 1;
+  wcGroups.forEach((g, gIdx) => {
+    const startRank = rankOffset;
+    const endRank = rankOffset + g.length - 1;
+    rankOffset += g.length;
+    if (g.length <= 1) {
+      if (g.length === 1) wcGroupSplits[gIdx].winners.push(g[0]);
+      return;
+    }
+    const arr = shuffle(g);
+    if (arr.length % 2 === 1) {
+      wcGroupSplits[gIdx].bye = arr.pop();
+    }
+    for (let i = 0; i < arr.length; i += 2) {
+      wcRoundMatches.push({
+        groupIdx: gIdx,
+        a: arr[i],
+        b: arr[i + 1],
+        startRank,
+        endRank
+      });
+    }
+  });
+  wcMatchIdx = 0;
+  advanceMainMatch();
+}
+
+function advanceMainMatch() {
+  if (wcMatchIdx >= wcRoundMatches.length) {
+    // Split each group into [winners (+bye), losers]
+    const nextGroups = [];
+    wcGroups.forEach((g, gIdx) => {
+      if (g.length <= 1) {
+        if (g.length === 1) nextGroups.push(g);
+        return;
+      }
+      const sp = wcGroupSplits[gIdx];
+      const wGroup = [...sp.winners];
+      if (sp.bye) wGroup.push(sp.bye);
+      if (wGroup.length > 0) nextGroups.push(wGroup);
+      if (sp.losers.length > 0) nextGroups.push(sp.losers);
+    });
+    wcGroups = nextGroups;
+    setupMainRound();
+    return;
+  }
+  const m = wcRoundMatches[wcMatchIdx];
+  wcLeftPair = m.a;
+  wcRightPair = m.b;
+  renderWcMatch();
+}
+
+function finishWithRanking(rankedList) {
+  const need = gridSize * gridSize;
+  const { idxByRank } = getCenterOrder(gridSize);
+  initCells(gridSize);
+  const seenKey = new Set();
+  const unique = [];
+  rankedList.forEach(p => {
+    const k = `${p.a}×${p.b}`;
+    if (!seenKey.has(k)) { seenKey.add(k); unique.push(p); }
+  });
+  unique.slice(0, need).forEach((p, rank) => {
+    cells[idxByRank[rank]] = { a: p.a, b: p.b, memo: "", photo: null };
+  });
+  showBoard();
+}
+
+function nextWcPair() {
+  wcLeftPair = pickUnseenPair(null);
+  wcRightPair = wcLeftPair ? pickUnseenPair(`${wcLeftPair.a}×${wcLeftPair.b}`) : null;
+  if (!wcLeftPair || !wcRightPair) {
+    if (wcQualifierWinners.length >= 2) startTournamentWith(wcQualifierWinners);
+    else finishWithRanking(wcQualifierWinners);
+    return;
+  }
+  renderWcMatch();
+}
+
+function renderWcMatch() {
+  const need = gridSize * gridSize;
+  if (wcPhase === "prelim") {
+    const totalInRound = Math.floor(wcPrelimPairs.length / 2);
+    const curMatch = Math.floor(wcPrelimIdx / 2) + 1;
+    const isRep = wcPrelimLocked.length > 0;
+    document.getElementById("wc-step-label").textContent = isRep
+      ? `예선 패자부활 (${wcPrelimStartCount}명 중 ${wcPrelimTargetSlots}명) · ${curMatch} / ${totalInRound}`
+      : `예선 (${wcPrelimStartCount}명 → 본선 ${need}강) · ${curMatch} / ${totalInRound}`;
+    document.getElementById("wc-hint").textContent = isRep
+      ? `본선 ${wcPrelimLocked.length}명 확정 · 남은 ${wcPrelimTargetSlots}자리를 뽑는 중이에요`
+      : `전원 대결로 본선 ${need}강에 올라갈 CP를 뽑는 중이에요`;
+    document.getElementById("wc-bar-fill").style.width = `${Math.max(5, Math.round((curMatch / Math.max(1, totalInRound)) * 100))}%`;
+  } else if (wcPhase === "main") {
+    const m = wcRoundMatches[wcMatchIdx];
+    const totalInRound = wcRoundMatches.length;
+    const curMatch = wcMatchIdx + 1;
+    const rangeLabel = (m.startRank === 1 && m.endRank === 2)
+      ? "결승 (1~2위)"
+      : `${m.startRank}~${m.endRank}위 결정전`;
+    document.getElementById("wc-step-label").textContent = `본선 · ${rangeLabel} (${curMatch} / ${totalInRound})`;
+    const resolved = wcGroups.filter(g => g.length === 1).length;
+    document.getElementById("wc-hint").textContent = `순위 확정 ${resolved} / ${need}개`;
+    document.getElementById("wc-bar-fill").style.width = `${Math.max(5, Math.round((curMatch / Math.max(1, totalInRound)) * 100))}%`;
+  } else {
+    const { availCount, rem, total } = countRemainingPairs();
+    document.getElementById("wc-step-label").textContent = `예선 ${wcRound + 1} · 모인 CP ${wcQualifierWinners.length}개`;
+    document.getElementById("wc-hint").textContent = `남은 인원 ${availCount}명 · 조합 ${rem.toLocaleString()}개`;
+    const pct = total > 0 ? Math.min(100, Math.round(((total - rem) / total) * 100)) : 100;
+    document.getElementById("wc-bar-fill").style.width = `${Math.max(4, pct)}%`;
+  }
+
+  renderWcCard("wc-left", wcLeftPair, () => pickWinner("left"));
+  renderWcCard("wc-right", wcRightPair, () => pickWinner("right"));
+
+  const exWrap = document.getElementById("wc-exclude-btns");
+  exWrap.innerHTML = "";
+  if (wcPhase === "qualifier") {
+    const shown = [];
+    [wcLeftPair.a, wcLeftPair.b, wcRightPair.a, wcRightPair.b].forEach(n => {
+      if (!shown.includes(n)) shown.push(n);
+    });
+    shown.forEach(name => {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      const isEx = wcExcluded.has(name);
+      btn.className = "chip" + (isEx ? " sel-b" : "");
+      btn.textContent = isEx ? `✓ ${name} 제외됨` : `${name} CP 관심 없어요`;
+      btn.addEventListener("click", () => {
+        if (wcExcluded.has(name)) wcExcluded.delete(name);
+        else wcExcluded.add(name);
+        renderWcMatch();
+      });
+      exWrap.appendChild(btn);
+    });
+    exWrap.parentElement.classList.remove("hidden");
+  } else {
+    exWrap.parentElement.classList.add("hidden");
+  }
+
+  const prevBtn = document.getElementById("btn-wc-prev");
+  if (wcHistory.length > 0) prevBtn.classList.remove("hidden");
+  else prevBtn.classList.add("hidden");
+}
+
+function pushTournamentHistory() {
+  if (wcPhase === "prelim") {
+    wcHistory.push({
+      phase: "prelim",
+      prelimPairs: [...wcPrelimPairs],
+      prelimNext: [...wcPrelimNext],
+      prelimLosers: [...wcPrelimLosers],
+      prelimLocked: [...wcPrelimLocked],
+      prelimIdx: wcPrelimIdx,
+      prelimStartCount: wcPrelimStartCount,
+      prelimTargetSlots: wcPrelimTargetSlots,
+      eliminatedLen: wcEliminated.length
+    });
+  } else if (wcPhase === "main") {
+    wcHistory.push({
+      phase: "main",
+      groups: wcGroups.map(g => [...g]),
+      roundMatches: [...wcRoundMatches],
+      matchIdx: wcMatchIdx,
+      groupSplits: wcGroupSplits.map(sp => ({
+        winners: [...sp.winners],
+        losers: [...sp.losers],
+        bye: sp.bye
+      }))
+    });
+  }
+}
+
+function pickWinner(side) {
+  const winner = side === "left" ? wcLeftPair : wcRightPair;
+  const loser = side === "left" ? wcRightPair : wcLeftPair;
+  if (wcPhase === "prelim") {
+    pushTournamentHistory();
+    wcPrelimNext.push(winner);
+    wcPrelimLosers.push(loser);
+    wcEliminated.push(loser);
+    wcPrelimIdx += 2;
+    advancePrelimMatch();
+  } else if (wcPhase === "main") {
+    pushTournamentHistory();
+    const m = wcRoundMatches[wcMatchIdx];
+    wcGroupSplits[m.groupIdx].winners.push(winner);
+    wcGroupSplits[m.groupIdx].losers.push(loser);
+    wcMatchIdx++;
+    advanceMainMatch();
+  } else {
+    const lk = `${wcLeftPair.a}×${wcLeftPair.b}`;
+    const rk = `${wcRightPair.a}×${wcRightPair.b}`;
+    wcHistory.push({
+      phase: "qualifier",
+      left: wcLeftPair, right: wcRightPair,
+      excludedSnapshot: [...wcExcluded],
+      prevSeenL: wcSeen.has(lk), prevSeenR: wcSeen.has(rk),
+      winnersLen: wcQualifierWinners.length
+    });
+    wcSeen.add(lk);
+    wcSeen.add(rk);
+    const wk = `${winner.a}×${winner.b}`;
+    if (!wcQualifierWinners.some(p => `${p.a}×${p.b}` === wk)) {
+      wcQualifierWinners.push(winner);
+    }
+    wcRound++;
+    nextWcPair();
+  }
+}
+
+function wcHalfHtml(name) {
+  const ph = photoFor(name);
+  if (ph) return `<div class="pair-half" style="${spriteInlineCss(ph)}"></div>`;
+  return `<div class="pair-half" style="background:${colorFor(name)}">${name[0]}</div>`;
+}
+
+function renderWcCard(id, pair, onPick) {
+  const el = document.getElementById(id);
+  el.innerHTML = `
+    <div class="pair-box">
+      ${wcHalfHtml(pair.a)}
+      ${wcHalfHtml(pair.b)}
+    </div>
+    <div class="wc-name">${pair.a} × ${pair.b}</div>
+    <div class="wc-sub">선택하기</div>
+  `;
+  el.onclick = onPick;
+}
+
+document.getElementById("btn-wc-skip").addEventListener("click", () => {
+  if (wcPhase === "prelim") {
+    pushTournamentHistory();
+    wcPrelimNext.push(wcLeftPair);
+    wcPrelimLosers.push(wcRightPair);
+    wcEliminated.push(wcRightPair);
+    wcPrelimIdx += 2;
+    advancePrelimMatch();
+  } else if (wcPhase === "main") {
+    pushTournamentHistory();
+    const m = wcRoundMatches[wcMatchIdx];
+    wcGroupSplits[m.groupIdx].winners.push(wcLeftPair);
+    wcGroupSplits[m.groupIdx].losers.push(wcRightPair);
+    wcMatchIdx++;
+    advanceMainMatch();
+  } else {
+    const lk = `${wcLeftPair.a}×${wcLeftPair.b}`;
+    const rk = `${wcRightPair.a}×${wcRightPair.b}`;
+    wcHistory.push({
+      phase: "qualifier",
+      left: wcLeftPair, right: wcRightPair,
+      excludedSnapshot: [...wcExcluded],
+      prevSeenL: wcSeen.has(lk), prevSeenR: wcSeen.has(rk),
+      winnersLen: wcQualifierWinners.length
+    });
+    wcSeen.add(lk);
+    wcSeen.add(rk);
+    wcRound++;
+    nextWcPair();
+  }
+});
+
+document.getElementById("btn-wc-reshuffle").addEventListener("click", () => {
+  if (wcPhase === "prelim") {
+    const rest = shuffle(wcPrelimPairs.slice(wcPrelimIdx));
+    wcPrelimPairs = [...wcPrelimPairs.slice(0, wcPrelimIdx), ...rest];
+    advancePrelimMatch();
+  } else if (wcPhase === "main") {
+    const rest = shuffle(wcRoundMatches.slice(wcMatchIdx));
+    wcRoundMatches = [...wcRoundMatches.slice(0, wcMatchIdx), ...rest];
+    advanceMainMatch();
+  } else {
+    nextWcPair();
+  }
+});
+
+document.getElementById("btn-wc-prev").addEventListener("click", () => {
+  if (wcHistory.length === 0) return;
+  const last = wcHistory.pop();
+  const need = gridSize * gridSize;
+  if (last.phase === "prelim") {
+    wcPhase = "prelim";
+    wcPrelimPairs = last.prelimPairs;
+    wcPrelimNext = last.prelimNext;
+    wcPrelimLosers = last.prelimLosers;
+    wcPrelimLocked = last.prelimLocked;
+    wcPrelimIdx = last.prelimIdx;
+    wcPrelimStartCount = last.prelimStartCount;
+    wcPrelimTargetSlots = last.prelimTargetSlots;
+    wcEliminated = wcEliminated.slice(0, last.eliminatedLen);
+    document.getElementById("wc-title").textContent = wcPrelimLocked.length > 0
+      ? `CP 예선 패자부활 (남은 ${wcPrelimTargetSlots}자리)`
+      : `CP 예선 (본선 ${need}강 선발)`;
+    wcLeftPair = wcPrelimPairs[wcPrelimIdx];
+    wcRightPair = wcPrelimPairs[wcPrelimIdx + 1];
+    renderWcMatch();
+  } else if (last.phase === "main") {
+    wcPhase = "main";
+    wcGroups = last.groups;
+    wcRoundMatches = last.roundMatches;
+    wcMatchIdx = last.matchIdx;
+    wcGroupSplits = last.groupSplits;
+    document.getElementById("wc-title").textContent = `CP 본선 (1~${need}위 순위전)`;
+    const m = wcRoundMatches[wcMatchIdx];
+    wcLeftPair = m.a;
+    wcRightPair = m.b;
+    renderWcMatch();
+  } else {
+    wcPhase = "qualifier";
+    wcRound = Math.max(0, wcRound - 1);
+    wcQualifierWinners = wcQualifierWinners.slice(0, last.winnersLen);
+    const lk = `${last.left.a}×${last.left.b}`;
+    const rk = `${last.right.a}×${last.right.b}`;
+    if (!last.prevSeenL) wcSeen.delete(lk);
+    if (!last.prevSeenR) wcSeen.delete(rk);
+    wcExcluded = new Set(last.excludedSnapshot);
+    wcLeftPair = last.left;
+    wcRightPair = last.right;
+    renderWcMatch();
+  }
+});
+
+// Canvas export
+document.getElementById("btn-render").addEventListener("click", async () => {
+  const canvas = document.getElementById("export-canvas");
+  const ctx = canvas.getContext("2d");
+  const W = 1080;
+  const pad = 56;
+  const gap = gridSize >= 6 ? 10 : (gridSize === 5 ? 12 : 16);
+  const innerW = W - pad * 2;
+  const cellW = (innerW - gap * (gridSize - 1)) / gridSize;
+  const imgAreaH = Math.round(cellW * 0.75); // exact 4:3
+  const labelAreaH = gridSize >= 6 ? 34 : (gridSize === 5 ? 42 : 52);
+  const cellH = imgAreaH + labelAreaH + 12;
+  const headerH = 140;
+  const footerH = 68;
+  const H = headerH + cellH * gridSize + gap * (gridSize - 1) + footerH;
+
+  canvas.width = W;
+  canvas.height = H;
+
+  // Background
+  ctx.fillStyle = "#FFFFFF";
+  ctx.fillRect(0, 0, W, H);
+
+  // Header
+  const title = document.getElementById("meta-title").value.trim() || "뷰티풀 군바리 CP취향표";
+  const author = document.getElementById("meta-author").value.trim();
+  ctx.fillStyle = "#1B1C20";
+  ctx.font = "bold 42px Pretendard, sans-serif";
+  ctx.fillText(title, pad, 76);
+
+  ctx.fillStyle = "#666870";
+  ctx.font = "22px Pretendard, sans-serif";
+  ctx.fillText(`${gridSize * gridSize}절판 (${gridSize}×${gridSize})`, pad, 112);
+
+  if (author) {
+    ctx.textAlign = "right";
+    ctx.fillStyle = "#3D6346";
+    ctx.font = "bold 24px Pretendard, sans-serif";
+    ctx.fillText(author, W - pad, 76);
+    ctx.textAlign = "left";
+  }
+
+  // Load images first
+  const loadedImgs = await Promise.all(cells.map(c => new Promise(res => {
+    if (!c.photo) return res(null);
+    const im = new Image();
+    im.onload = () => res(im);
+    im.onerror = () => res(null);
+    im.src = c.photo;
+  })));
+  const neededSheets = new Set();
+  cells.forEach(c => { [c.a, c.b].forEach(n => { const p = n ? photoFor(n) : null; if (p) neededSheets.add(p[0]); }); });
+  const sheetImgs = {};
+  await Promise.all([...neededSheets].map(si => new Promise(res => {
+    const im = new Image();
+    im.onload = () => { sheetImgs[si] = im; res(); };
+    im.onerror = () => res();
+    im.src = SPRITES.sheets[si];
+  })));
+
+  // Draw cells
+  const { rankOfIdx } = getCenterOrder(gridSize);
+  cells.forEach((c, i) => {
+    const col = i % gridSize;
+    const row = Math.floor(i / gridSize);
+    const x = pad + col * (cellW + gap);
+    const y = headerH + row * (cellH + gap);
+    const isCenter = rankOfIdx[i] === 1;
+
+    // Card bg
+    roundRect(ctx, x, y, cellW, cellH, 16, isCenter ? "#FFF8FA" : "#FFFFFF", isCenter ? "#D94F6D" : "#E2DFD6");
+
+    const pPad = 8;
+    const pW = cellW - pPad * 2;
+    const pH = Math.round(pW * 0.75); // exact 4:3 (2:3 + 2:3 halves)
+    const img = loadedImgs[i];
+    if (img) {
+      ctx.save();
+      roundClip(ctx, x + pPad, y + pPad, pW, pH, 10);
+      const scale = Math.max(pW / img.width, pH / img.height);
+      const dw = img.width * scale;
+      const dh = img.height * scale;
+      ctx.drawImage(img, x + pPad + (pW - dw) / 2, y + pPad + (pH - dh) / 2, dw, dh);
+      ctx.restore();
+    } else if (c.a || c.b) {
+      ctx.save();
+      roundClip(ctx, x + pPad, y + pPad, pW, pH, 10);
+      const halfW = pW / 2;
+      [[c.a, 0], [c.b, 1]].forEach(([nm, side]) => {
+        if (!nm) return;
+        const hx = x + pPad + halfW * side;
+        const pos = photoFor(nm);
+        const shim = pos ? sheetImgs[pos[0]] : null;
+        if (shim) {
+          const [, colIdx, rowIdx] = pos;
+          ctx.drawImage(shim, colIdx * SPRITES.cw, rowIdx * SPRITES.ch, SPRITES.cw, SPRITES.ch, hx, y + pPad, halfW, pH);
+          return;
+        }
+        ctx.fillStyle = colorFor(nm);
+        ctx.fillRect(hx, y + pPad, halfW, pH);
+        ctx.fillStyle = "#FFFFFF";
+        ctx.font = `bold ${Math.round(pH * 0.34)}px Pretendard, sans-serif`;
+        ctx.textAlign = "center";
+        ctx.textBaseline = "middle";
+        ctx.fillText(nm[0], hx + halfW / 2, y + pPad + pH / 2);
+      });
+      ctx.textBaseline = "alphabetic";
+      ctx.restore();
+    }
+
+    // Text
+    const label = (c.a && c.b) ? `${c.a} × ${c.b}` : (c.a || c.b || "");
+    const textBaseY = y + pPad + pH + (gridSize >= 6 ? 18 : 24);
+    if (label) {
+      ctx.fillStyle = "#1B1C20";
+      const fs = gridSize >= 6 ? 14 : (gridSize === 5 ? 17 : (gridSize === 4 ? 21 : 25));
+      ctx.font = `bold ${fs}px Pretendard, sans-serif`;
+      ctx.textAlign = "center";
+      ctx.fillText(label, x + cellW / 2, textBaseY, cellW - 14);
+    }
+    if (c.memo) {
+      ctx.fillStyle = "#666870";
+      const mfs = gridSize >= 6 ? 11 : (gridSize === 5 ? 13 : 16);
+      ctx.font = `${mfs}px Pretendard, sans-serif`;
+      ctx.textAlign = "center";
+      ctx.fillText(c.memo, x + cellW / 2, textBaseY + (gridSize >= 6 ? 13 : 20), cellW - 14);
+    }
+    ctx.textAlign = "left";
+  });
+
+  // Footer
+  ctx.fillStyle = "#9B9EA6";
+  ctx.font = "18px Pretendard, sans-serif";
+  ctx.fillText("뷰티풀 군바리 CP취향표 생성기", pad, H - 24);
+
+  const dataUrl = canvas.toDataURL("image/png");
+  document.getElementById("preview-img").src = dataUrl;
+  document.getElementById("btn-download").href = dataUrl;
+  document.getElementById("preview-wrap").classList.remove("hidden");
+  document.getElementById("preview-wrap").scrollIntoView({ behavior: "smooth" });
+});
+
+function roundRect(ctx, x, y, w, h, r, fill, stroke) {
+  ctx.beginPath();
+  ctx.roundRect(x, y, w, h, r);
+  ctx.fillStyle = fill;
+  ctx.fill();
+  ctx.lineWidth = 2;
+  ctx.strokeStyle = stroke;
+  ctx.stroke();
+}
+function roundClip(ctx, x, y, w, h, r) {
+  ctx.beginPath();
+  ctx.roundRect(x, y, w, h, r);
+  ctx.clip();
+}
+function drawAv(ctx, cx, cy, r, name) {
+  ctx.beginPath();
+  ctx.arc(cx, cy, r, 0, Math.PI * 2);
+  ctx.fillStyle = colorFor(name);
+  ctx.fill();
+  ctx.lineWidth = 3;
+  ctx.strokeStyle = "#FFFFFF";
+  ctx.stroke();
+  ctx.fillStyle = "#FFFFFF";
+  ctx.font = `bold ${Math.round(r * 0.78)}px Pretendard, sans-serif`;
+  ctx.textAlign = "center";
+  ctx.textBaseline = "middle";
+  ctx.fillText(name[0], cx, cy + 1);
+  ctx.textBaseline = "alphabetic";
+}
+
+// Matrix mode logic
+const MATRIX_LEVELS = [
+  { label: "없음", bg: "#FFFFFF", text: "#9B9EA6" },
+  { label: "OTP", bg: "#F7C6D4", text: "#8A2444" },
+  { label: "좋아함", bg: "#F9B2A8", text: "#7D261D" },
+  { label: "호감", bg: "#FCEB9C", text: "#6E5809" },
+  { label: "가능", bg: "#BFE8C3", text: "#1F5B28" },
+  { label: "별로", bg: "#CFE6F7", text: "#1F4F73" },
+  { label: "지뢰", bg: "#A0A4AE", text: "#FFFFFF" }
+];
+
+function showMatrixScreen() {
+  document.getElementById("screen-matrix").classList.remove("hidden");
+  document.getElementById("matrix-preview-wrap").classList.add("hidden");
+  renderMatrixPool();
+  renderMatrixTable();
+}
+
+document.getElementById("btn-matrix-back").addEventListener("click", () => {
+  document.getElementById("screen-matrix").classList.add("hidden");
+  document.getElementById("screen-setup").classList.remove("hidden");
+});
+
+function renderMatrixPool() {
+  const pool = document.getElementById("matrix-char-pool");
+  pool.innerHTML = "";
+  SAMPLE_CHARS.forEach(name => {
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "chip" + (matrixChars.includes(name) ? " sel-a" : "");
+    btn.textContent = name;
+    btn.addEventListener("click", () => {
+      if (matrixChars.includes(name)) {
+        if (matrixChars.length <= 2) return;
+        matrixChars = matrixChars.filter(n => n !== name);
+      } else {
+        if (matrixChars.length >= 12) return;
+        matrixChars.push(name);
+      }
+      renderMatrixPool();
+      renderMatrixTable();
+    });
+    pool.appendChild(btn);
+  });
+}
+
+function renderMatrixTable() {
+  const wrap = document.getElementById("matrix-table-wrap");
+  const tbl = document.createElement("table");
+  tbl.style.borderCollapse = "collapse";
+  tbl.style.fontSize = "11px";
+  tbl.style.width = "100%";
+
+  const head = document.createElement("tr");
+  const corner = document.createElement("th");
+  corner.style.padding = "6px";
+  head.appendChild(corner);
+  matrixChars.forEach(n => {
+    const th = document.createElement("th");
+    th.textContent = n;
+    th.style.padding = "6px 4px";
+    th.style.background = "var(--accent-soft)";
+    th.style.border = "1px solid var(--border)";
+    head.appendChild(th);
+  });
+  tbl.appendChild(head);
+
+  matrixChars.forEach((rowName, r) => {
+    const tr = document.createElement("tr");
+    const rh = document.createElement("th");
+    rh.textContent = rowName;
+    rh.style.padding = "6px 8px";
+    rh.style.background = "var(--accent-soft)";
+    rh.style.border = "1px solid var(--border)";
+    rh.style.whiteSpace = "nowrap";
+    tr.appendChild(rh);
+
+    matrixChars.forEach((colName, c) => {
+      const td = document.createElement("td");
+      td.style.border = "1px solid var(--border)";
+      td.style.textAlign = "center";
+      td.style.padding = "8px 4px";
+      td.style.cursor = r === c ? "default" : "pointer";
+      td.style.minWidth = "44px";
+
+      if (r === c) {
+        td.style.background = "var(--surface-soft)";
+        td.textContent = "—";
+      } else {
+        const key = `${rowName},${colName}`;
+        const lv = matrixScores[key] || 0;
+        const info = MATRIX_LEVELS[lv];
+        td.style.background = info.bg;
+        td.style.color = info.text;
+        td.style.fontWeight = "700";
+        td.textContent = rowName[0] + colName[0];
+        td.addEventListener("click", () => {
+          matrixScores[key] = ((matrixScores[key] || 0) + 1) % MATRIX_LEVELS.length;
+          renderMatrixTable();
+        });
+      }
+      tr.appendChild(td);
+    });
+    tbl.appendChild(tr);
+  });
+
+  wrap.innerHTML = "";
+  wrap.appendChild(tbl);
+}
+
+document.getElementById("btn-matrix-render").addEventListener("click", () => {
+  const canvas = document.getElementById("export-canvas");
+  const ctx = canvas.getContext("2d");
+  const n = matrixChars.length;
+  const cell = 72;
+  const headerCol = 92;
+  const pad = 48;
+  const topH = 120;
+  const legendH = 80;
+  const W = pad * 2 + headerCol + n * cell;
+  const H = topH + cell + n * cell + legendH;
+
+  canvas.width = W;
+  canvas.height = H;
+  ctx.fillStyle = "#FFFFFF";
+  ctx.fillRect(0, 0, W, H);
+
+  ctx.fillStyle = "#1B1C20";
+  ctx.font = "bold 36px Pretendard, sans-serif";
+  ctx.textAlign = "center";
+  ctx.fillText("뷰티풀 군바리 CP취향표", W / 2, 68);
+  ctx.textAlign = "left";
+
+  // Top header
+  matrixChars.forEach((name, c) => {
+    const x = pad + headerCol + c * cell;
+    ctx.fillStyle = "#7D9EC0";
+    ctx.fillRect(x, topH, cell, cell);
+    ctx.strokeStyle = "#E2DFD6";
+    ctx.strokeRect(x, topH, cell, cell);
+    ctx.fillStyle = "#FFFFFF";
+    ctx.font = "bold 16px Pretendard, sans-serif";
+    ctx.textAlign = "center";
+    ctx.fillText(name, x + cell / 2, topH + cell / 2 + 6, cell - 8);
+  });
+
+  // Rows
+  matrixChars.forEach((rowName, r) => {
+    const y = topH + cell + r * cell;
+    ctx.fillStyle = "#8C7AC0";
+    ctx.fillRect(pad, y, headerCol, cell);
+    ctx.strokeStyle = "#E2DFD6";
+    ctx.strokeRect(pad, y, headerCol, cell);
+    ctx.fillStyle = "#FFFFFF";
+    ctx.font = "bold 16px Pretendard, sans-serif";
+    ctx.textAlign = "center";
+    ctx.fillText(rowName, pad + headerCol / 2, y + cell / 2 + 6, headerCol - 8);
+
+    matrixChars.forEach((colName, c) => {
+      const x = pad + headerCol + c * cell;
+      if (r === c) {
+        ctx.fillStyle = "#F0EEE7";
+        ctx.fillRect(x, y, cell, cell);
+      } else {
+        const key = `${rowName},${colName}`;
+        const lv = matrixScores[key] || 0;
+        const info = MATRIX_LEVELS[lv];
+        ctx.fillStyle = info.bg;
+        ctx.fillRect(x, y, cell, cell);
+        ctx.fillStyle = info.text;
+        ctx.font = "bold 15px Pretendard, sans-serif";
+        ctx.fillText(rowName[0] + colName[0], x + cell / 2, y + cell / 2 + 6);
+      }
+      ctx.strokeStyle = "#E2DFD6";
+      ctx.strokeRect(x, y, cell, cell);
+    });
+  });
+
+  // Legend
+  const ly = H - 46;
+  let lx = pad;
+  MATRIX_LEVELS.slice(1).forEach(info => {
+    ctx.beginPath();
+    ctx.arc(lx + 10, ly, 10, 0, Math.PI * 2);
+    ctx.fillStyle = info.bg;
+    ctx.fill();
+    ctx.strokeStyle = "#D0CCC4";
+    ctx.stroke();
+    ctx.fillStyle = "#1B1C20";
+    ctx.font = "16px Pretendard, sans-serif";
+    ctx.textAlign = "left";
+    ctx.fillText(info.label, lx + 26, ly + 6);
+    lx += 96;
+  });
+
+  const dataUrl = canvas.toDataURL("image/png");
+  document.getElementById("matrix-preview-img").src = dataUrl;
+  document.getElementById("btn-matrix-download").href = dataUrl;
+  document.getElementById("matrix-preview-wrap").classList.remove("hidden");
+  document.getElementById("matrix-preview-wrap").scrollIntoView({ behavior: "smooth" });
+});
+</script>
+</body>
+</html>
