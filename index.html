@@ -781,6 +781,9 @@ function renderChips(q) {
   if (activeSquad === "all" || activeSquad === "1소대" || activeSquad === "2소대" || activeSquad === "3소대") {
     list = [...list].sort((a, b) => sortKeyForAll(a) - sortKeyForAll(b));
   }
+  if (activeSquad === "all" && (!q || "나".includes(q))) {
+    list = [{ name: "나", gen: "" }, ...list];
+  }
   list.forEach(c => {
     const name = c.name;
     const btn = document.createElement("button");
@@ -796,7 +799,7 @@ function renderChips(q) {
       applySprite(pic, ph);
       btn.appendChild(pic);
     }
-    btn.appendChild(document.createTextNode(`${name} (${c.gen})`));
+    btn.appendChild(document.createTextNode(c.gen ? `${name} (${c.gen})` : name));
     btn.addEventListener("click", () => {
       const curA = document.getElementById("edit-a").value.trim();
       const curB = document.getElementById("edit-b").value.trim();
