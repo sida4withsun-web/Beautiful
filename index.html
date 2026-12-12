@@ -456,7 +456,7 @@
       <div style="font-size:12px; color:var(--text-sub); margin-bottom:6px;">'나'를 골랐어요! 어떤 사진을 바꿀까요?</div>
       <div style="display:grid; grid-template-columns:1fr 1fr; gap:6px;">
         <button type="button" class="chip sel-a" id="btn-photo-target-me">나 사진 넣기 (반쪽)</button>
-        <button type="button" class="chip" id="btn-photo-target-cell">칸 전체 사진 바꾸기</button>
+        <button type="button" class="chip" id="btn-photo-target-cell">투샷/대표사진 올리기</button>
       </div>
     </div>
 
@@ -795,7 +795,7 @@ function updatePhotoTargetUI() {
     lbl.childNodes[0].textContent = "'나' 사진 올리기 ";
     clr.textContent = "'나' 사진 지우기";
   } else {
-    lbl.childNodes[0].textContent = "칸 전체 사진 올리기 ";
+    lbl.childNodes[0].textContent = "투샷/대표사진 올리기 ";
     clr.textContent = "칸 사진 지우기";
   }
   const parts = [];
