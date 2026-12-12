@@ -452,13 +452,22 @@
     </div>
     <input type="text" class="input" style="width:100%; margin-bottom:8px;" id="edit-memo" placeholder="짧은 메모 (선택 · 예: 찐임, 혐관 맛집)" />
 
-    <div style="display:flex; gap:8px; align-items:center; margin-bottom:12px;">
-      <label class="secondary-btn" style="flex:1; text-align:center; cursor:pointer;">
+    <div id="me-photo-target-wrap" class="hidden" style="margin-bottom:8px; padding:8px; background:var(--surface-soft); border-radius:10px;">
+      <div style="font-size:12px; color:var(--text-sub); margin-bottom:6px;">'나'를 골랐어요! 어떤 사진을 바꿀까요?</div>
+      <div style="display:grid; grid-template-columns:1fr 1fr; gap:6px;">
+        <button type="button" class="chip sel-a" id="btn-photo-target-me">나 사진 넣기 (반쪽)</button>
+        <button type="button" class="chip" id="btn-photo-target-cell">칸 전체 사진 바꾸기</button>
+      </div>
+    </div>
+
+    <div style="display:flex; gap:8px; align-items:center; margin-bottom:4px;">
+      <label class="secondary-btn" style="flex:1; text-align:center; cursor:pointer;" id="edit-photo-label">
         투샷/대표 사진 올리기
         <input type="file" id="edit-photo" accept="image/*" style="display:none;" />
       </label>
       <button type="button" class="secondary-btn" id="edit-photo-clear">사진 지우기</button>
     </div>
+    <div id="edit-photo-status" style="font-size:11px; color:var(--text-sub); margin-bottom:10px;"></div>
 
     <div style="display:flex; gap:8px;">
       <button type="button" class="secondary-btn" id="edit-delete">이 칸 비우기</button>
@@ -701,12 +710,19 @@ function renderBoard() {
       [c.a, c.b].forEach(fighter => {
         const half = document.createElement("div");
         half.className = "pair-half";
-        const ph = fighter ? photoFor(fighter) : null;
-        if (ph) {
-          applySprite(half, ph);
+        if (fighter === "나" && myPhoto) {
+          const im = document.createElement("img");
+          im.src = myPhoto;
+          im.style.cssText = "width:100%;height:100%;object-fit:cover;display:block;";
+          half.appendChild(im);
         } else {
-          half.style.background = fighter ? colorFor(fighter) : "var(--surface-soft)";
-          half.textContent = fighter ? fighter[0] : "";
+          const ph = fighter ? photoFor(fighter) : null;
+          if (ph) {
+            applySprite(half, ph);
+          } else {
+            half.style.background = fighter ? colorFor(fighter) : "var(--surface-soft)";
+            half.textContent = fighter ? fighter[0] : "";
+          }
         }
         box.appendChild(half);
       });
@@ -746,17 +762,62 @@ function renderBoard() {
 }
 
 // Modal editing
+let myPhoto = null;
+try { myPhoto = localStorage.getItem("beauty_cp_my_photo") || null; } catch (e) {}
+let tempMyPhoto = myPhoto;
+let photoTarget = "me"; // "me" | "cell"
+
+function hasMeSelected() {
+  const aVal = document.getElementById("edit-a").value.trim();
+  const bVal = document.getElementById("edit-b").value.trim();
+  return aVal === "나" || bVal === "나";
+}
+
+function updatePhotoTargetUI() {
+  const isMe = hasMeSelected();
+  const wrap = document.getElementById("me-photo-target-wrap");
+  const btnMe = document.getElementById("btn-photo-target-me");
+  const btnCell = document.getElementById("btn-photo-target-cell");
+  const lbl = document.getElementById("edit-photo-label");
+  const clr = document.getElementById("edit-photo-clear");
+  const status = document.getElementById("edit-photo-status");
+  if (!isMe) {
+    wrap.classList.add("hidden");
+    lbl.childNodes[0].textContent = "투샷/대표 사진 올리기 ";
+    clr.textContent = "사진 지우기";
+    status.textContent = tempPhoto ? "칸 전체 사진 적용됨" : "";
+    return;
+  }
+  wrap.classList.remove("hidden");
+  btnMe.classList.toggle("sel-a", photoTarget === "me");
+  btnCell.classList.toggle("sel-a", photoTarget === "cell");
+  if (photoTarget === "me") {
+    lbl.childNodes[0].textContent = "'나' 사진 올리기 ";
+    clr.textContent = "'나' 사진 지우기";
+  } else {
+    lbl.childNodes[0].textContent = "칸 전체 사진 올리기 ";
+    clr.textContent = "칸 사진 지우기";
+  }
+  const parts = [];
+  if (tempMyPhoto) parts.push("'나' 반쪽 사진 적용됨");
+  if (tempPhoto) parts.push("칸 전체 사진 적용됨 (우선 표시)");
+  status.textContent = parts.join(" · ");
+}
+
 function openModal(idx) {
   editingIdx = idx;
   const c = cells[idx];
   const { rankOfIdx } = getCenterOrder(gridSize);
   tempPhoto = c.photo || null;
+  tempMyPhoto = myPhoto;
+  photoTarget = c.photo ? "cell" : "me";
   document.getElementById("modal-title").textContent = `${rankOfIdx[idx]}위 칸 채우기`;
   document.getElementById("edit-a").value = c.a;
   document.getElementById("edit-b").value = c.b;
   document.getElementById("edit-memo").value = c.memo;
   document.getElementById("char-search").value = "";
   renderChips("");
+  updatePhotoTargetUI();
   document.getElementById("modal-edit").classList.remove("hidden");
 }
 
@@ -793,7 +854,14 @@ function renderChips(q) {
     else if (name === bVal) btn.classList.add("sel-b");
     btn.textContent = "";
     const ph = photoFor(name);
-    if (ph) {
+    if (name === "나" && tempMyPhoto) {
+      const pic = document.createElement("span");
+      pic.className = "chip-pic";
+      pic.style.backgroundImage = `url("${tempMyPhoto}")`;
+      pic.style.backgroundSize = "cover";
+      pic.style.backgroundPosition = "center";
+      btn.appendChild(pic);
+    } else if (ph) {
       const pic = document.createElement("span");
       pic.className = "chip-pic";
       applySprite(pic, ph);
@@ -815,6 +883,7 @@ function renderChips(q) {
         document.getElementById("edit-b").value = name;
       }
       renderChips(document.getElementById("char-search").value.trim());
+      updatePhotoTargetUI();
     });
     wrap.appendChild(btn);
   });
@@ -833,17 +902,43 @@ document.getElementById("char-search").addEventListener("input", e => {
   renderChips(e.target.value.trim());
 });
 
+document.getElementById("edit-a").addEventListener("input", updatePhotoTargetUI);
+document.getElementById("edit-b").addEventListener("input", updatePhotoTargetUI);
+
+document.getElementById("btn-photo-target-me").addEventListener("click", () => {
+  photoTarget = "me";
+  updatePhotoTargetUI();
+});
+document.getElementById("btn-photo-target-cell").addEventListener("click", () => {
+  photoTarget = "cell";
+  updatePhotoTargetUI();
+});
+
 document.getElementById("edit-photo").addEventListener("change", e => {
   const file = e.target.files[0];
   if (!file) return;
   const reader = new FileReader();
-  reader.onload = ev => { tempPhoto = ev.target.result; };
+  reader.onload = ev => {
+    if (hasMeSelected() && photoTarget === "me") {
+      tempMyPhoto = ev.target.result;
+    } else {
+      tempPhoto = ev.target.result;
+    }
+    renderChips(document.getElementById("char-search").value.trim());
+    updatePhotoTargetUI();
+  };
   reader.readAsDataURL(file);
 });
 
 document.getElementById("edit-photo-clear").addEventListener("click", () => {
-  tempPhoto = null;
+  if (hasMeSelected() && photoTarget === "me") {
+    tempMyPhoto = null;
+  } else {
+    tempPhoto = null;
+  }
   document.getElementById("edit-photo").value = "";
+  renderChips(document.getElementById("char-search").value.trim());
+  updatePhotoTargetUI();
 });
 
 document.getElementById("modal-close").addEventListener("click", () => {
@@ -857,6 +952,11 @@ document.getElementById("edit-delete").addEventListener("click", () => {
 });
 
 document.getElementById("edit-save").addEventListener("click", () => {
+  myPhoto = tempMyPhoto;
+  try {
+    if (myPhoto) localStorage.setItem("beauty_cp_my_photo", myPhoto);
+    else localStorage.removeItem("beauty_cp_my_photo");
+  } catch (e) {}
   cells[editingIdx] = {
     a: document.getElementById("edit-a").value.trim(),
     b: document.getElementById("edit-b").value.trim(),
@@ -1457,6 +1557,13 @@ document.getElementById("btn-render").addEventListener("click", async () => {
   })));
   const neededSheets = new Set();
   cells.forEach(c => { [c.a, c.b].forEach(n => { const p = n ? photoFor(n) : null; if (p) neededSheets.add(p[0]); }); });
+  const myPhotoImg = await new Promise(res => {
+    if (!myPhoto) return res(null);
+    const im = new Image();
+    im.onload = () => res(im);
+    im.onerror = () => res(null);
+    im.src = myPhoto;
+  });
   const sheetImgs = {};
   await Promise.all([...neededSheets].map(si => new Promise(res => {
     const im = new Image();
@@ -1496,6 +1603,18 @@ document.getElementById("btn-render").addEventListener("click", async () => {
       [[c.a, 0], [c.b, 1]].forEach(([nm, side]) => {
         if (!nm) return;
         const hx = x + pPad + halfW * side;
+        if (nm === "나" && myPhotoImg) {
+          ctx.save();
+          ctx.beginPath();
+          ctx.rect(hx, y + pPad, halfW, pH);
+          ctx.clip();
+          const scale = Math.max(halfW / myPhotoImg.width, pH / myPhotoImg.height);
+          const dw = myPhotoImg.width * scale;
+          const dh = myPhotoImg.height * scale;
+          ctx.drawImage(myPhotoImg, hx + (halfW - dw) / 2, y + pPad + (pH - dh) / 2, dw, dh);
+          ctx.restore();
+          return;
+        }
         const pos = photoFor(nm);
         const shim = pos ? sheetImgs[pos[0]] : null;
         if (shim) {
