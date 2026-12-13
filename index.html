@@ -963,9 +963,23 @@ document.getElementById("edit-save").addEventListener("click", () => {
     memo: document.getElementById("edit-memo").value.trim(),
     photo: tempPhoto
   };
+  if (cells[editingIdx].a || cells[editingIdx].b) trackStat("manual_save");
   document.getElementById("modal-edit").classList.add("hidden");
   renderBoard();
 });
+
+function trackStat(name) {
+  try {
+    if (!location.hostname.includes("github.io")) return;
+    fetch("https://countapi.mileshilliard.com/api/v1/hit/bgcp9x7m2q_" + name, { mode: "cors", keepalive: true }).catch(() => {});
+  } catch (e) {}
+}
+try {
+  if (!sessionStorage.getItem("bgcp_visited")) {
+    sessionStorage.setItem("bgcp_visited", "1");
+    trackStat("visits");
+  }
+} catch (e) {}
 
 // Worldcup engine: prelim (cut down to gridSize^2) -> main (placement bracket for exact 1..N ranks) + full-pool qualifier
 let wcExcluded = new Set();
@@ -1094,8 +1108,10 @@ function startWorldcup() {
   document.getElementById("screen-worldcup").classList.remove("hidden");
 
   if (mode === "worldcup_quick") {
+    trackStat("wc_popular_start");
     startTournamentWith(shuffle(POPULAR_CPS));
   } else {
+    trackStat("wc_all_start");
     wcPhase = "qualifier";
     document.getElementById("wc-title").textContent = "CP 예선 (관심 없는 캐 빼며 고르기)";
     nextWcPair();
@@ -1238,6 +1254,7 @@ function advanceMainMatch() {
 }
 
 function finishWithRanking(rankedList) {
+  trackStat(mode === "worldcup_quick" ? "wc_popular_done" : "wc_all_done");
   const need = gridSize * gridSize;
   const { idxByRank } = getCenterOrder(gridSize);
   initCells(gridSize);
@@ -1509,6 +1526,7 @@ document.getElementById("btn-wc-prev").addEventListener("click", () => {
 
 // Canvas export
 document.getElementById("btn-render").addEventListener("click", async () => {
+  trackStat("img_render");
   const canvas = document.getElementById("export-canvas");
   const ctx = canvas.getContext("2d");
   const W = 1080;
@@ -1691,13 +1709,16 @@ document.getElementById("btn-render").addEventListener("click", async () => {
     }
   });
   document.getElementById("preview-img").src = previewUrl;
-  document.getElementById("btn-download").href = previewUrl;
+  const dlBtn = document.getElementById("btn-download");
+  dlBtn.href = previewUrl;
+  dlBtn.onclick = () => trackStat("img_save");
   const shareBtn = document.getElementById("btn-share-img");
   if (lastBlob && navigator.canShare && typeof File !== "undefined") {
     const file = new File([lastBlob], "beauty-gunbari-cp.png", { type: "image/png" });
     if (navigator.canShare({ files: [file] })) {
       shareBtn.classList.remove("hidden");
       shareBtn.onclick = async () => {
+        trackStat("img_save");
         try { await navigator.share({ files: [file], title: "뷰티풀 군바리 CP취향표" }); } catch (_) {}
       };
     } else {
