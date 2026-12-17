@@ -634,11 +634,13 @@ function initCells(n) {
 }
 
 document.getElementById("btn-back-setup").addEventListener("click", () => {
+  clearProgress();
   document.getElementById("screen-board").classList.add("hidden");
   document.getElementById("screen-setup").classList.remove("hidden");
 });
 
 document.getElementById("btn-wc-back").addEventListener("click", () => {
+  clearProgress();
   document.getElementById("screen-worldcup").classList.add("hidden");
   document.getElementById("screen-setup").classList.remove("hidden");
 });
@@ -677,6 +679,7 @@ function getCenterOrder(n) {
 }
 
 function renderBoard() {
+  saveProgress("board");
   const board = document.getElementById("board");
   board.className = "board grid-" + gridSize;
   board.style.gridTemplateColumns = `repeat(${gridSize}, 1fr)`;
@@ -1345,6 +1348,7 @@ function renderWcMatch() {
   const prevBtn = document.getElementById("btn-wc-prev");
   if (wcHistory.length > 0) prevBtn.classList.remove("hidden");
   else prevBtn.classList.add("hidden");
+  saveProgress("worldcup");
 }
 
 function pushTournamentHistory() {
@@ -1962,6 +1966,152 @@ document.getElementById("btn-matrix-render").addEventListener("click", () => {
   document.getElementById("matrix-preview-wrap").classList.remove("hidden");
   document.getElementById("matrix-preview-wrap").scrollIntoView({ behavior: "smooth" });
 });
+
+// Progress auto-save & restore
+const PROGRESS_KEY = "beauty_cp_progress_v1";
+
+function buildProgressPayload(screen, includePhotos) {
+  const payload = {
+    v: 1,
+    screen,
+    selectedFormat,
+    gridSize,
+    mode,
+    metaTitle: document.getElementById("meta-title").value,
+    metaAuthor: document.getElementById("meta-author").value,
+    cells: cells.map(c => ({
+      a: c.a || "",
+      b: c.b || "",
+      memo: c.memo || "",
+      photo: includePhotos ? (c.photo || null) : null
+    }))
+  };
+  if (screen === "worldcup") {
+    payload.wc = {
+      phase: wcPhase,
+      excluded: [...wcExcluded],
+      history: wcHistory.slice(-50),
+      seen: [...wcSeen],
+      round: wcRound,
+      eliminated: wcEliminated,
+      qualifierWinners: wcQualifierWinners,
+      prelimPairs: wcPrelimPairs,
+      prelimNext: wcPrelimNext,
+      prelimLosers: wcPrelimLosers,
+      prelimLocked: wcPrelimLocked,
+      prelimIdx: wcPrelimIdx,
+      prelimStartCount: wcPrelimStartCount,
+      prelimTargetSlots: wcPrelimTargetSlots,
+      groups: wcGroups,
+      roundMatches: wcRoundMatches,
+      matchIdx: wcMatchIdx,
+      groupSplits: wcGroupSplits,
+      leftPair: wcLeftPair,
+      rightPair: wcRightPair
+    };
+  }
+  return payload;
+}
+
+function saveProgress(screen) {
+  try {
+    localStorage.setItem(PROGRESS_KEY, JSON.stringify(buildProgressPayload(screen, true)));
+  } catch (e) {
+    try {
+      localStorage.setItem(PROGRESS_KEY, JSON.stringify(buildProgressPayload(screen, false)));
+    } catch (e2) {}
+  }
+}
+
+function clearProgress() {
+  try { localStorage.removeItem(PROGRESS_KEY); } catch (e) {}
+}
+
+document.getElementById("meta-title").addEventListener("input", () => {
+  if (!document.getElementById("screen-board").classList.contains("hidden")) saveProgress("board");
+});
+document.getElementById("meta-author").addEventListener("input", () => {
+  if (!document.getElementById("screen-board").classList.contains("hidden")) saveProgress("board");
+});
+
+function restoreProgress() {
+  let raw = null;
+  try { raw = localStorage.getItem(PROGRESS_KEY); } catch (e) { return; }
+  if (!raw) return;
+  let data = null;
+  try { data = JSON.parse(raw); } catch (e) { return; }
+  if (!data || data.v !== 1 || !data.screen) return;
+
+  selectedFormat = data.selectedFormat || "9";
+  gridSize = data.gridSize || Math.round(Math.sqrt(parseInt(selectedFormat, 10))) || 3;
+  mode = data.mode || "manual";
+  if (typeof data.metaTitle === "string") document.getElementById("meta-title").value = data.metaTitle;
+  if (typeof data.metaAuthor === "string") document.getElementById("meta-author").value = data.metaAuthor;
+
+  document.querySelectorAll("#size-grid .pick-btn").forEach(b => {
+    b.classList.toggle("active", b.dataset.format === String(selectedFormat));
+  });
+  document.querySelectorAll("#mode-list .mode-btn").forEach(b => {
+    b.classList.toggle("active", b.dataset.mode === mode);
+  });
+
+  if (Array.isArray(data.cells) && data.cells.length === gridSize * gridSize) {
+    cells = data.cells.map(c => ({
+      a: c.a || "",
+      b: c.b || "",
+      memo: c.memo || "",
+      photo: c.photo || null
+    }));
+  } else {
+    initCells(gridSize);
+  }
+
+  if (data.screen === "worldcup" && data.wc && data.wc.leftPair && data.wc.rightPair) {
+    const w = data.wc;
+    wcPhase = w.phase || "qualifier";
+    wcExcluded = new Set(Array.isArray(w.excluded) ? w.excluded : []);
+    wcHistory = Array.isArray(w.history) ? w.history : [];
+    wcSeen = new Set(Array.isArray(w.seen) ? w.seen : []);
+    wcRound = w.round || 0;
+    wcEliminated = Array.isArray(w.eliminated) ? w.eliminated : [];
+    wcQualifierWinners = Array.isArray(w.qualifierWinners) ? w.qualifierWinners : [];
+    wcPrelimPairs = Array.isArray(w.prelimPairs) ? w.prelimPairs : [];
+    wcPrelimNext = Array.isArray(w.prelimNext) ? w.prelimNext : [];
+    wcPrelimLosers = Array.isArray(w.prelimLosers) ? w.prelimLosers : [];
+    wcPrelimLocked = Array.isArray(w.prelimLocked) ? w.prelimLocked : [];
+    wcPrelimIdx = w.prelimIdx || 0;
+    wcPrelimStartCount = w.prelimStartCount || 0;
+    wcPrelimTargetSlots = w.prelimTargetSlots || (gridSize * gridSize);
+    wcGroups = Array.isArray(w.groups) ? w.groups : [];
+    wcRoundMatches = Array.isArray(w.roundMatches) ? w.roundMatches : [];
+    wcMatchIdx = w.matchIdx || 0;
+    wcGroupSplits = Array.isArray(w.groupSplits) ? w.groupSplits : [];
+    wcLeftPair = w.leftPair;
+    wcRightPair = w.rightPair;
+
+    const need = gridSize * gridSize;
+    if (wcPhase === "prelim") {
+      document.getElementById("wc-title").textContent = wcPrelimLocked.length > 0
+        ? `CP 예선 패자부활 (남은 ${wcPrelimTargetSlots}자리)`
+        : `CP 예선 (본선 ${need}강 선발)`;
+    } else if (wcPhase === "main") {
+      document.getElementById("wc-title").textContent = `CP 본선 (1~${need}위 순위전)`;
+    } else {
+      document.getElementById("wc-title").textContent = "CP 예선 (관심 없는 캐 빼며 고르기)";
+    }
+
+    document.getElementById("screen-setup").classList.add("hidden");
+    document.getElementById("preview-wrap").classList.add("hidden");
+    document.getElementById("screen-worldcup").classList.remove("hidden");
+    renderWcMatch();
+  } else if (data.screen === "board") {
+    document.getElementById("screen-setup").classList.add("hidden");
+    document.getElementById("preview-wrap").classList.add("hidden");
+    showBoard();
+  }
+}
+
+restoreProgress();
 </script>
 </body>
 </html>
